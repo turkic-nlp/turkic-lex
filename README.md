@@ -27,7 +27,8 @@ The sample covers eight basic concepts (water, fire, stone, bird, bread, mother,
 
 ## The full data
 
-1. **Download** the release (3.6 GB) and unpack it into `data/`, so that you have `data/turkiclex-2026-12-21/open/…`. Download links: Zenodo: 
+1. **Download** the release (3.6 GB) and unpack it into `data/`, so that you have `data/turkiclex-2026-12-21/open/…`. Download link: [10.5281/zenodo.25495881](https://zenodo.org/doi/10.5281/zenodo.25495881)
+
 2. **Load** it into a local store, then test and serve it as above:
 
 ```bash
@@ -72,16 +73,15 @@ More examples are in [`queries/`](queries/), and the server lists them in a drop
 - [docs/DATA.md](docs/DATA.md): data model, files, identifiers, licence tiers, confidence values.
 - [docs/METHOD.md](docs/METHOD.md): how TurkicLex is built, from the input resources to the graph.
 - [docs/EVALUATION.md](docs/EVALUATION.md): comparison with BabelNet, with coverage and test cases.
-- [ATTRIBUTION.md](ATTRIBUTION.md): every input resource with its licence.
 
 ## Repository layout
 
 ```
-README.md  LICENSE  LICENSES/  ATTRIBUTION.md  requirements.txt
+README.md  LICENSE  LICENSES/   requirements.txt
 scripts/   load.py (load into a local store), serve.py (SPARQL endpoint + editor), test_queries.py, make_sample.py
 queries/   example SPARQL queries (*.rq) with the results they are expected to give
 data/      sample/ (small sample, in the repository); turkiclex-<date>/ (full release, downloaded separately)
-docs/      DATA.md, METHOD.md, EVALUATION.md, figures/
+docs/      DATA.md, METHOD.md, EVALUATION.md, ATTRIBUTION.md, figures/
 ```
 
 ## Licence
@@ -90,4 +90,4 @@ docs/      DATA.md, METHOD.md, EVALUATION.md, figures/
 - **Code:** Apache-2.0.
 - **Documentation:** CC BY 4.0.
 
-See [LICENSE](LICENSE). The data is derived from the resources in [ATTRIBUTION.md](ATTRIBUTION.md); please cite TurkicLex, and the resources you rely on.
+See [LICENSE](LICENSE).
