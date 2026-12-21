@@ -1,0 +1,35 @@
+TurkicLex — licences
+
+This repository holds data and code under different licences.
+
+DATA (data/)
+  The knowledge graph is released in three parts. Each part has its own licence, because its input resources
+  allow different terms:
+
+  data/<release>/open/, data/<release>/links/
+      Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+      LICENSES/CC-BY-SA-4.0.txt   https://creativecommons.org/licenses/by-sa/4.0/
+
+  data/<release>/gpl/
+      GNU General Public License v3.0 (GPL-3.0-only)
+      LICENSES/GPL-3.0-only.txt   https://www.gnu.org/licenses/gpl-3.0.html
+
+  data/<release>/nc/
+      Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)
+      LICENSES/CC-BY-NC-SA-4.0.txt   https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+  data/sample/turkiclex-sample.nq.gz holds lines from all three parts. The fourth element of each line names
+  its part, and that part's licence applies: <https://w3id.org/turkiclex/graph/open>, .../graph/entities and
+  .../graph/links-* are CC BY-SA 4.0; .../graph/gpl is GPL-3.0; .../graph/nc is CC BY-NC-SA 4.0.
+
+  The data is derived from the resources listed in ATTRIBUTION.md. Their attribution and share-alike terms
+  apply to the parts built from them.
+
+CODE (scripts/, queries/)
+  Apache License 2.0 (Apache-2.0)
+  LICENSES/Apache-2.0.txt   https://www.apache.org/licenses/LICENSE-2.0
+
+DOCUMENTATION (README.md, docs/)
+  Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
+
+Copyright 2026 Sherzod Hakimov and the TurkicLex contributors.

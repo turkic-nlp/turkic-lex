@@ -1,0 +1,15 @@
+# All words for the concept 'water' (ILI i115069), with their language and part of speech.
+# expect: min_rows=20
+# expect: contains=суғ
+PREFIX ontolex:  <http://www.w3.org/ns/lemon/ontolex#>
+PREFIX lime:     <http://www.w3.org/ns/lemon/lime#>
+PREFIX vartrans: <http://www.w3.org/ns/lemon/vartrans#>
+PREFIX lexinfo:  <http://www.lexinfo.net/ontology/3.0/lexinfo#>
+PREFIX skos:     <http://www.w3.org/2004/02/skos/core#>
+PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX tlx:      <https://w3id.org/turkiclex/ns#>
+SELECT ?lexicon ?label ?upos WHERE {
+  ?entry ontolex:sense/ontolex:isLexicalizedSenseOf <https://w3id.org/turkiclex/concept/i115069> ;
+         rdfs:label ?label ; tlx:upos ?upos .
+  ?lexicon lime:entry ?entry .
+} ORDER BY ?lexicon ?label

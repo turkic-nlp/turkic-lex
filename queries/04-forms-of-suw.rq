@@ -1,0 +1,15 @@
+# Inflected forms of Turkmen "suw" with their morphological tags.
+# expect: min_rows=10
+# expect: contains=suwuň
+PREFIX ontolex:  <http://www.w3.org/ns/lemon/ontolex#>
+PREFIX lime:     <http://www.w3.org/ns/lemon/lime#>
+PREFIX vartrans: <http://www.w3.org/ns/lemon/vartrans#>
+PREFIX lexinfo:  <http://www.lexinfo.net/ontology/3.0/lexinfo#>
+PREFIX skos:     <http://www.w3.org/2004/02/skos/core#>
+PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX tlx:      <https://w3id.org/turkiclex/ns#>
+SELECT ?form ?tags WHERE {
+  <https://w3id.org/turkiclex/tuk/entry/suw_NOUN> ontolex:otherForm ?f .
+  ?f ontolex:writtenRep ?form .
+  OPTIONAL { ?f tlx:morphTags ?tags }
+} ORDER BY ?form

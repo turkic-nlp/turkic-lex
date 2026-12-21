@@ -1,0 +1,12 @@
+# Names of the Wikidata item 'water' (Q283) in Turkic languages.
+# expect: min_rows=5
+PREFIX ontolex:  <http://www.w3.org/ns/lemon/ontolex#>
+PREFIX lime:     <http://www.w3.org/ns/lemon/lime#>
+PREFIX vartrans: <http://www.w3.org/ns/lemon/vartrans#>
+PREFIX lexinfo:  <http://www.lexinfo.net/ontology/3.0/lexinfo#>
+PREFIX skos:     <http://www.w3.org/2004/02/skos/core#>
+PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX tlx:      <https://w3id.org/turkiclex/ns#>
+SELECT ?name (LANG(?name) AS ?tag) WHERE {
+  <https://w3id.org/turkiclex/entity/Q283> rdfs:label ?name .
+} ORDER BY ?tag

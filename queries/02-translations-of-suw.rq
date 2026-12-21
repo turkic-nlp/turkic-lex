@@ -1,0 +1,17 @@
+# Translations of Turkmen "suw" (water): attested and inferred, with their confidence.
+# expect: min_rows=20
+# expect: contains=суу
+PREFIX ontolex:  <http://www.w3.org/ns/lemon/ontolex#>
+PREFIX lime:     <http://www.w3.org/ns/lemon/lime#>
+PREFIX vartrans: <http://www.w3.org/ns/lemon/vartrans#>
+PREFIX lexinfo:  <http://www.lexinfo.net/ontology/3.0/lexinfo#>
+PREFIX skos:     <http://www.w3.org/2004/02/skos/core#>
+PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX tlx:      <https://w3id.org/turkiclex/ns#>
+SELECT ?label ?status ?confidence WHERE {
+  { ?link vartrans:source <https://w3id.org/turkiclex/tuk/entry/suw_NOUN> ; vartrans:target ?other }
+  UNION
+  { ?link vartrans:target <https://w3id.org/turkiclex/tuk/entry/suw_NOUN> ; vartrans:source ?other }
+  ?link tlx:linkStatus ?status ; tlx:confidence ?confidence .
+  ?other rdfs:label ?label .
+} ORDER BY DESC(?confidence) ?label

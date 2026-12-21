@@ -1,0 +1,250 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 920" width="1000" height="920" font-family="Helvetica, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+  <title>TurkicLex construction pipeline: input resources are converted, normalised and merged into one lexical graph, which rounds of inference then extend</title>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker>
+    <marker id="arO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b5651d"/></marker>
+    <style>
+      .hd { font-size: 17px; font-weight: bold; fill: #222; }
+      .bt { font-size: 16px; font-weight: bold; fill: #111; }
+      .tx { font-size: 14px; fill: #222; }
+      .sm { font-size: 14px; fill: #444; }
+      .wd { font-size: 15px; fill: #111; }
+      .wl { font-size: 14px; fill: #444; }
+      .src rect { fill: #eef2f6; stroke: #5b7083; stroke-width: 1.4; }
+      .ln { stroke: #444; stroke-width: 1.6; fill: none; }
+      .lo { stroke: #b5651d; stroke-width: 2; fill: none; }
+    </style>
+  </defs>
+  <rect width="1000" height="920" fill="#fff"/>
+
+  <!-- column headers -->
+  <text x="130" y="30" class="hd" text-anchor="middle">Input resources</text>
+  <text x="370" y="30" class="hd" text-anchor="middle">Normalise</text>
+  <text x="595" y="30" class="hd" text-anchor="middle">Merge</text>
+  <text x="872" y="30" class="hd" text-anchor="middle">Result</text>
+
+  <!-- ============ 1. sources ============ -->
+  <g class="src">
+    <rect x="20" y="48"  width="220" height="86" rx="7"/>
+    <rect x="20" y="146" width="220" height="86" rx="7"/>
+    <rect x="20" y="244" width="220" height="86" rx="7"/>
+    <rect x="20" y="342" width="220" height="86" rx="7"/>
+    <rect x="20" y="440" width="220" height="86" rx="7"/>
+    <rect x="20" y="538" width="220" height="86" rx="7"/>
+    <rect x="20" y="636" width="220" height="86" rx="7"/>
+    <rect x="20" y="734" width="220" height="86" rx="7"/>
+  </g>
+  <text x="32" y="72"  class="bt">Collaborative dictionaries</text>
+  <text x="32" y="95"  class="tx">entries, inflections, glosses</text>
+  <text x="32" y="116" class="tx">and translation tables</text>
+
+  <text x="32" y="170" class="bt">Knowledge bases</text>
+  <text x="32" y="193" class="tx">lexemes, labels, aliases,</text>
+  <text x="32" y="214" class="tx">linked encyclopedia articles</text>
+
+  <text x="32" y="268" class="bt">Wordnets</text>
+  <text x="32" y="291" class="tx">Turkic, English, German</text>
+  <text x="32" y="312" class="tx">and French; concept index</text>
+
+  <text x="32" y="366" class="bt">Bilingual dictionaries</text>
+  <text x="32" y="389" class="tx">Turkic–Turkic, Turkic–English</text>
+  <text x="32" y="410" class="tx">and Turkic–Russian dictionaries</text>
+
+  <text x="32" y="464" class="bt">Comparative word lists</text>
+  <text x="32" y="487" class="tx">basic-vocabulary lists,</text>
+  <text x="32" y="508" class="tx">cognate databases</text>
+
+  <text x="32" y="562" class="bt">Morphology</text>
+  <text x="32" y="585" class="tx">inflection tables, analysers,</text>
+  <text x="32" y="606" class="tx">dependency treebanks</text>
+
+  <text x="32" y="660" class="bt">Parallel corpora</text>
+  <text x="32" y="683" class="tx">word translations from</text>
+  <text x="32" y="704" class="tx">aligned sentence pairs</text>
+
+  <text x="32" y="758" class="bt">Monolingual corpora</text>
+  <text x="32" y="781" class="tx">web, news and encyclopedia</text>
+  <text x="32" y="802" class="tx">text (word counts only)</text>
+
+  <!-- collector -->
+  <g class="ln">
+    <line x1="240" y1="91"  x2="258" y2="91"/>
+    <line x1="240" y1="189" x2="258" y2="189"/>
+    <line x1="240" y1="287" x2="258" y2="287"/>
+    <line x1="240" y1="385" x2="258" y2="385"/>
+    <line x1="240" y1="483" x2="258" y2="483"/>
+    <line x1="240" y1="581" x2="258" y2="581"/>
+    <line x1="240" y1="679" x2="258" y2="679"/>
+    <line x1="240" y1="777" x2="258" y2="777"/>
+    <line x1="258" y1="91" x2="258" y2="777"/>
+    <line x1="258" y1="434" x2="278" y2="434" marker-end="url(#ar)"/>
+  </g>
+
+  <!-- ============ 2. normalise ============ -->
+  <rect x="280" y="250" width="180" height="368" rx="8" fill="#f3eefa" stroke="#7a5ea8" stroke-width="1.8"/>
+  <text x="292" y="276" class="bt">Convert to one</text>
+  <text x="292" y="296" class="bt">table format</text>
+  <text x="292" y="322" class="tx">entries, forms, senses,</text>
+  <text x="292" y="342" class="tx">translations, cognates,</text>
+  <text x="292" y="362" class="tx">word counts</text>
+  <line x1="292" y1="380" x2="448" y2="380" stroke="#7a5ea8" stroke-width="1"/>
+  <text x="292" y="404" class="tx">spelling repair</text>
+  <text x="292" y="426" class="tx">script detection</text>
+  <text x="292" y="448" class="tx">Common Turkic</text>
+  <text x="292" y="468" class="tx">Alphabet (CTS)</text>
+  <text x="292" y="488" class="tx">transliteration</text>
+  <text x="292" y="512" class="tx">matching keys</text>
+  <line x1="292" y1="530" x2="448" y2="530" stroke="#7a5ea8" stroke-width="1"/>
+  <text x="292" y="554" class="tx">licence layer on</text>
+  <text x="292" y="574" class="tx">every row: CC0, open,</text>
+  <text x="292" y="594" class="tx">GPL or NC</text>
+
+  <!-- B -> C -->
+  <path d="M460,300 H475 V225 H488" class="ln" marker-end="url(#ar)"/>
+
+  <!-- ============ 3. merge ============ -->
+  <rect x="490" y="48" width="210" height="352" rx="8" fill="#e8f0fa" stroke="#2f6aa8" stroke-width="1.8"/>
+  <text x="502" y="74" class="bt">One graph</text>
+  <text x="502" y="100" class="tx">lexemes joined across</text>
+  <text x="502" y="120" class="tx">sources and scripts</text>
+  <text x="502" y="140" class="sm">(су = su = سۇ via CTS)</text>
+  <text x="502" y="170" class="tx">concepts: WordNet ILI,</text>
+  <text x="502" y="190" class="tx">Wikidata items</text>
+  <text x="502" y="220" class="tx">senses, inflected forms,</text>
+  <text x="502" y="240" class="tx">corpus frequencies</text>
+  <text x="502" y="270" class="tx">translations with their</text>
+  <text x="502" y="290" class="tx">support and evidence</text>
+  <text x="502" y="320" class="tx">cognate sets</text>
+  <text x="502" y="350" class="tx">corpus word pairs</text>
+  <text x="502" y="370" class="tx">waiting for a lexeme</text>
+
+  <!-- C -> D -->
+  <line x1="700" y1="200" x2="758" y2="200" class="ln" marker-end="url(#ar)"/>
+  <!-- C -> loop -->
+  <line x1="600" y1="400" x2="600" y2="446" class="ln" marker-end="url(#ar)"/>
+
+  <!-- ============ 4. inference loop ============ -->
+  <rect x="470" y="450" width="272" height="452" rx="12" fill="#fffaf3" stroke="#b5651d" stroke-width="1.8" stroke-dasharray="7 5"/>
+  <text x="606" y="476" class="bt" text-anchor="middle">Inference rounds</text>
+
+  <g fill="#fdf1e4" stroke="#b5651d" stroke-width="1.6">
+    <rect x="482" y="494" width="114" height="124" rx="7"/>
+    <rect x="620" y="494" width="114" height="124" rx="7"/>
+    <rect x="620" y="646" width="114" height="124" rx="7"/>
+    <rect x="482" y="646" width="114" height="124" rx="7"/>
+  </g>
+  <text x="492" y="516" class="bt">1 Lemmatise</text>
+  <text x="492" y="540" class="tx">corpus forms</text>
+  <text x="492" y="560" class="tx">→ lexemes;</text>
+  <text x="492" y="580" class="tx">new lexemes</text>
+  <text x="492" y="600" class="tx">from corpora</text>
+
+  <text x="630" y="516" class="bt">2 Concepts</text>
+  <text x="630" y="540" class="tx">words get</text>
+  <text x="630" y="560" class="tx">concepts from</text>
+  <text x="630" y="580" class="tx">translation</text>
+  <text x="630" y="600" class="tx">groups</text>
+
+  <text x="630" y="668" class="bt">3 Translate</text>
+  <text x="630" y="692" class="tx">pivot words</text>
+  <text x="630" y="712" class="tx">and shared</text>
+  <text x="630" y="732" class="tx">concepts link</text>
+  <text x="630" y="752" class="tx">Turkic words</text>
+
+  <text x="492" y="668" class="bt">4 Cognates</text>
+  <text x="492" y="692" class="tx">learned sound</text>
+  <text x="492" y="712" class="tx">correspon-</text>
+  <text x="492" y="732" class="tx">dences score</text>
+  <text x="492" y="752" class="tx">word pairs</text>
+
+  <g class="lo">
+    <line x1="596" y1="556" x2="617" y2="556" marker-end="url(#arO)"/>
+    <line x1="677" y1="618" x2="677" y2="643" marker-end="url(#arO)"/>
+    <line x1="620" y1="708" x2="599" y2="708" marker-end="url(#arO)"/>
+    <line x1="539" y1="646" x2="539" y2="621" marker-end="url(#arO)"/>
+  </g>
+
+  <rect x="482" y="790" width="252" height="100" rx="7" fill="#fff" stroke="#777" stroke-width="1.4"/>
+  <text x="494" y="812" class="bt">Precision gate</text>
+  <text x="494" y="834" class="tx">a round is kept only if its share</text>
+  <text x="494" y="854" class="tx">confirmed by a reference lexicon</text>
+  <text x="494" y="874" class="tx">is ≥ 75 % of round 1's</text>
+
+  <!-- loop -> D -->
+  <path d="M742,640 H758" class="lo" marker-end="url(#arO)"/>
+
+  <!-- ============ 5. result ============ -->
+  <rect x="760" y="48" width="225" height="854" rx="8" fill="#eaf6ee" stroke="#2e8b57" stroke-width="1.8"/>
+  <text x="772" y="76" class="bt">TurkicLex</text>
+  <text x="772" y="98" class="tx">open lexical graph of the</text>
+  <text x="772" y="118" class="tx">Turkic languages</text>
+
+  <!-- graph glyph -->
+  <g stroke-width="1.6" fill="none">
+    <!-- senses to the concept (green) -->
+    <g stroke="#2e8b57">
+      <line x1="872" y1="180" x2="872" y2="268"/>
+      <line x1="800" y1="232" x2="846" y2="276"/>
+      <line x1="944" y1="232" x2="898" y2="276"/>
+      <line x1="800" y1="372" x2="846" y2="306"/>
+      <line x1="944" y1="372" x2="898" y2="306"/>
+      <line x1="830" y1="428" x2="860" y2="312"/>
+      <line x1="914" y1="428" x2="884" y2="312"/>
+    </g>
+    <!-- translations (blue, dashed) -->
+    <g stroke="#2f6aa8" stroke-dasharray="5 4">
+      <path d="M852,168 C 820,170 806,190 800,206"/>
+      <path d="M892,168 C 924,170 938,190 944,206"/>
+      <path d="M800,258 C 788,300 788,330 798,348"/>
+    </g>
+    <!-- cognate (orange, dotted) -->
+    <path d="M820,222 C 860,246 884,246 924,222" stroke="#b5651d" stroke-dasharray="2 4" stroke-width="2.2"/>
+  </g>
+  <ellipse cx="872" cy="290" rx="50" ry="24" fill="#d6efdf" stroke="#2e8b57" stroke-width="1.8"/>
+  <text x="872" y="295" class="wd" text-anchor="middle" font-weight="bold">‘water’</text>
+  <g fill="#fff" stroke="#2f6aa8" stroke-width="1.4">
+    <rect x="842" y="152" width="60" height="28" rx="14"/>
+    <rect x="770" y="206" width="60" height="28" rx="14"/>
+    <rect x="914" y="206" width="60" height="28" rx="14"/>
+    <rect x="770" y="348" width="60" height="28" rx="14"/>
+    <rect x="914" y="348" width="60" height="28" rx="14"/>
+    <rect x="794" y="428" width="72" height="28" rx="14"/>
+    <rect x="880" y="428" width="72" height="28" rx="14"/>
+  </g>
+  <text x="872" y="171" class="wd" text-anchor="middle">suw</text>
+  <text x="800" y="225" class="wd" text-anchor="middle">su</text>
+  <text x="944" y="225" class="wd" text-anchor="middle">су</text>
+  <text x="800" y="367" class="wd" text-anchor="middle">suv</text>
+  <text x="944" y="367" class="wd" text-anchor="middle">шыв</text>
+  <text x="830" y="447" class="wd" text-anchor="middle">water</text>
+  <text x="916" y="447" class="wd" text-anchor="middle">вода</text>
+  <text x="872" y="148" class="wl" text-anchor="middle">Turkmen</text>
+  <text x="772" y="252" class="wl">Turkish</text>
+  <text x="972" y="252" class="wl" text-anchor="end">Kazakh</text>
+  <text x="772" y="394" class="wl">Uzbek</text>
+  <text x="972" y="394" class="wl" text-anchor="end">Chuvash</text>
+  <text x="830" y="474" class="wl" text-anchor="middle">English</text>
+  <text x="916" y="474" class="wl" text-anchor="middle">Russian</text>
+
+  <!-- legend -->
+  <line x1="774" y1="506" x2="806" y2="506" stroke="#2e8b57" stroke-width="2"/>
+  <text x="814" y="511" class="tx">sense of a concept</text>
+  <line x1="774" y1="530" x2="806" y2="530" stroke="#2f6aa8" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="814" y="535" class="tx">translation</text>
+  <line x1="774" y1="554" x2="806" y2="554" stroke="#b5651d" stroke-width="2.4" stroke-dasharray="2 4"/>
+  <text x="814" y="559" class="tx">cognate</text>
+
+  <line x1="772" y1="582" x2="973" y2="582" stroke="#2e8b57" stroke-width="1"/>
+  <text x="772" y="608" class="tx">each word: spellings in</text>
+  <text x="772" y="628" class="tx">every script + CTS form,</text>
+  <text x="772" y="648" class="tx">inflected forms, corpus</text>
+  <text x="772" y="668" class="tx">frequency, senses</text>
+  <text x="772" y="698" class="tx">each link: support count,</text>
+  <text x="772" y="718" class="tx">evidence and licence layer</text>
+  <text x="772" y="748" class="tx">Turkic words linked to</text>
+  <text x="772" y="768" class="tx">each other and to English,</text>
+  <text x="772" y="788" class="tx">Russian, German, French</text>
+  <text x="772" y="818" class="tx">open part (CC BY-SA 4.0);</text>
+  <text x="772" y="838" class="tx">GPL and NC add-ons;</text>
+  <text x="772" y="858" class="tx">inferred links always open</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTplZjlmZWM1Ni1mODE2LTRhYTctYjVhMS0yYmIyZGNlNzNmYTkAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaPrC841gdyEurUR3Mrx3iB4AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDplZmNiMzcxNS0xODI4LTQxMTktYmU5NS03MWZhNThmYjUwYzVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoySPowsVifAY04GcEn3IV1wAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggUo9Gj8721VNpIXY8A/pXOSdZaNgFvFNgP5TWgo98dS+kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaFMZoVqUVRdBzaCSs16lPb4AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIGRQHUihbaZp7D4tntI57hEVGPUAxg5u5i64kf0eEKqLZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTOwZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmVmOWZlYzU2LWY4MTYtNGFhNy1iNWExLTJiYjJkY2U3M2ZhOS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjhkNzlmM2Y3LWYyYWEtNGJlNy04MTM1LWU2M2E1Y2EwNzE0MnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBSj0aPzvbVU2khdjwD+lc5J1lo2AW8U2A/lNaCj3x1L6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggZn+pbkksn5ZwmAy3MYiYR1l7LKq+l7Ns3vuYx0NMt9eiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggmg8zJ0e9UNewoIGbL+P2U9X7ylMjN8JXHj0XgLKNMzB0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQBIGZek7MhI50gUlrEPo26nN75L/8FmhFujMT8BhoWmXknDb3ZdXcW55IL7FAn+vugvWBnHYoUM/h7zPXHiKoiY=</c2pa:manifest></metadata></svg>
