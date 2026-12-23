@@ -224,3 +224,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# TurkicLex: the full data and the look-up files are downloaded separately, not kept in git
+data/turkiclex-*/
+tlx-store*/
+turkicnlp/
+turkicnlp-*/

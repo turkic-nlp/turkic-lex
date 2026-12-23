@@ -1,10 +1,10 @@
 # TurkicLex data: model, files, identifiers
 
-*Release 2026-12-21. The data files are in `data/turkiclex-2026-12-21/` (see the [README](../README.md) for how to download, load and query them).*
+*Release 2026-12-23. The data files are in `data/turkiclex-2026-12-23/` (see the [README](../README.md) for how to download, load and query them).*
 
-TurkicLex is an open lexical knowledge graph of the Turkic languages. It holds 1.92 million lexical entries in 33 Turkic language varieties. Each entry has its spellings in every script plus a Common Turkic Alphabet (CTS) form. The graph also holds inflected forms, senses, concepts, translations, cognate sets and named entities. English, Russian, German and French entries serve as pivot languages. In total there are 3.75 million entries in 148 languages.
+TurkicLex is an open lexical knowledge graph of the Turkic languages. It holds 1.90 million lexical entries in 33 Turkic language varieties. Each entry has its spellings in every script plus a Common Turkic Alphabet (CTS) form. The graph also holds inflected forms, senses, concepts, translations, cognate sets and named entities. English, Russian, German and French entries serve as pivot languages. In total there are 3.73 million entries in 148 languages.
 
-The data is modelled with [OntoLex-Lemon](https://www.w3.org/2016/05/ontolex/) and published as gzipped N-Quads: 235 million triples.
+The data is modelled with [OntoLex-Lemon](https://www.w3.org/2016/05/ontolex/) and published as gzipped N-Quads: 234 million triples.
 
 ## Self-contained, linked to well-known graphs
 
@@ -26,10 +26,10 @@ Each row is in exactly one tier. The tier is the least restrictive licence among
 
 | tier | licence | folder | triples | Turkic entries |
 |---|---|---|---:|---:|
-| Open | CC BY-SA 4.0 | `open/` (except `entities`) | 119,941,438 | 750,564 |
+| Open | CC BY-SA 4.0 | `open/` (except `entities`) | 119,675,686 | 744,739 |
 | Open, named entities | CC BY-SA 4.0 | `open/entities.nq.gz` | 54,774,143 | — |
-| GPL add-on | GPL-3.0 | `gpl/` | 12,717,662 | 439,209 |
-| NC add-on | CC BY-NC-SA 4.0 | `nc/` | 41,629,537 | 732,966 |
+| GPL add-on | GPL-3.0 | `gpl/` | 12,687,052 | 437,601 |
+| NC add-on | CC BY-NC-SA 4.0 | `nc/` | 41,144,953 | 721,846 |
 | Links | CC BY-SA 4.0 | `links/` | 5,791,586 | — |
 
 - **Inferred links are open.** All inferred translations and concept links are in the open tier (`open/inferred.nq.gz`), whatever the tier of the words they connect. An inferred link can therefore name an entry that only the GPL or NC files describe. Load those tiers as well if you need every entry described.
@@ -59,7 +59,7 @@ The folder also contains:
 | `metadata/void.ttl` | dataset description: subsets, licences, triple counts, linksets |
 | `metadata/counts.json` | triples per file |
 | `metadata/syntax_check.json` | lines per file that failed the N-Quads syntax check (all 0) |
-| [`ATTRIBUTION.md`](../ATTRIBUTION.md) | every input resource with its licence |
+| [`ATTRIBUTION.md`](ATTRIBUTION.md) | every input resource with its licence |
 
 ## Identifiers
 
@@ -83,7 +83,7 @@ Notes on the patterns:
 
 ## Confidence
 
-`tlx:confidence` is the share of links with the same kind of evidence that BabelNet 5.3 confirms, measured on Turkic–Turkic pairs. BabelNet is incomplete, so this is a lower bound.
+`tlx:confidence` is the share of links with the same kind of evidence that BabelNet 5.3 confirms, measured on Turkic–Turkic pairs when the graph was built. It is agreement with BabelNet, not precision; [EVALUATION.md](EVALUATION.md) has the shares measured on the finished graph.
 
 **Attested translations** take the best value among their evidence types:
 
@@ -96,7 +96,7 @@ Notes on the patterns:
 | parallel text | 0.24 |
 | word alignment | 0.21 |
 
-**Inferred translations** take the confirmed share for their number of pivot languages, shared concept and spelling similarity. Cognate acceptances get 0.63. **Inferred senses** get 0.61 (tier A), 0.74 (tier B) or 0.73 (Wikidata label, tier W).
+**Inferred translations** take the confirmed share for their number of pivot languages, shared concept and spelling similarity. Cognate acceptances get 0.63. **Inferred senses** get 0.65 (tier A), 0.75 (tier B) or 0.72 (Wikidata label, tier W).
 
 `tlx:evidence` gives the kind of evidence:
 
@@ -110,10 +110,10 @@ See the [README](../README.md) and the example queries in [`queries/`](../querie
 
 ## Sources and attribution
 
-Rows do not name their sources. The release as a whole is derived from the resources listed in [`ATTRIBUTION.md`](../ATTRIBUTION.md): Wiktionary, Wikidata, Wikipedia, wordnets, Apertium, open dictionaries, comparative word lists, corpora and more, each with its licence.
+Rows do not name their sources. The release as a whole is derived from the resources listed in [`ATTRIBUTION.md`](ATTRIBUTION.md): Wiktionary, Wikidata, Wikipedia, wordnets, Apertium, open dictionaries, comparative word lists, corpora and more, each with its licence.
 
 The ShareAlike terms of those resources apply to the respective tiers. If you use a part substantially, cite TurkicLex and the resources it comes from.
 
 ## Build
 
-The release was exported from the merged TurkicLex tables of 21 December 2026 with `scripts/export_kg.py` and `scripts/write_attribution.py` of the TurkicLex build repository. How the merged tables are built is described in [METHOD.md](METHOD.md).
+The release was exported from the merged TurkicLex tables of 21 December 2026, cleaned on 22 and 23 December ([CHANGES](../CHANGES.md)), with `scripts/export_kg.py` and `scripts/write_attribution.py` of the TurkicLex build repository. How the merged tables are built is described in [METHOD.md](METHOD.md).

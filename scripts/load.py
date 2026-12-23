@@ -4,7 +4,7 @@
     python3 scripts/load.py --quick                          # open tier + links: entries, senses, concepts, translations
     python3 scripts/load.py --tiers open,links               # the open tier and the link graphs, all parts
     python3 scripts/load.py --tiers open,gpl,nc,links        # everything
-    python3 scripts/load.py --data data/turkiclex-2026-12-21 --store tlx-store
+    python3 scripts/load.py --data data/turkiclex-2026-12-23 --store tlx-store
 
 Named graphs are kept (graph/open, graph/gpl, graph/nc, graph/entities, graph/links-*). Queries in
 scripts/serve.py and scripts/test_queries.py see the union of all loaded graphs.

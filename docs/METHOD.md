@@ -1,6 +1,6 @@
 # Building TurkicLex: from open resources to a connected lexical graph of the Turkic languages
 
-*How TurkicLex is built, from the input resources to the released graph. Figures: [pipeline overview](figures/pipeline-overview.svg), [worked example](figures/example-su-water.svg). Evaluation against BabelNet: [EVALUATION.md](EVALUATION.md). Data model and files: [DATA.md](DATA.md). Counts refer to the release of 21 December 2026.*
+*How TurkicLex is built, from the input resources to the released graph. Figures: [pipeline overview](figures/pipeline-overview.svg), [worked example](figures/example-su-water.svg). Evaluation against BabelNet: [EVALUATION.md](EVALUATION.md). Data model and files: [DATA.md](DATA.md). The counts in Section 7 refer to the release of 23 December 2026, all others to the build of 21 December.*
 
 ## 1. Overview
 
@@ -22,7 +22,7 @@ The graph is built in four stages:
 1. Open lexical resources and corpora are converted into one table format.
 2. Every word is normalised and transliterated.
 3. All sources are merged into one graph.
-4. Rounds of inference add new links by combining evidence across resources: corpus lemmatisation, concepts, translations and cognates. A precision gate decides whether each round is kept.
+4. Rounds of inference add new links by combining evidence across resources: corpus lemmatisation, concepts, translations and cognates. An agreement gate decides whether each round is kept.
 
 ## 2. Data sources
 
@@ -35,7 +35,7 @@ We use only resources that can be downloaded and processed automatically. Each s
 | `gpl` | copyleft software licences |
 | `nc` | non-commercial, or no licence stated / licence unclear |
 
-The open release contains `cc0` and `core` (CC BY-SA 4.0), with `gpl` as a separate GPL add-on. The `nc` layer is a separate non-commercial add-on (CC BY-NC-SA). Every resource is listed under its release part in [../ATTRIBUTION.md](../ATTRIBUTION.md).
+The open release contains `cc0` and `core` (CC BY-SA 4.0), with `gpl` as a separate GPL add-on. The `nc` layer is a separate non-commercial add-on (CC BY-NC-SA). Every resource is listed under its release part in [ATTRIBUTION.md](ATTRIBUTION.md).
 
 ### 2.1 Lexical resources (entries, senses, translations)
 
@@ -165,7 +165,7 @@ Concepts come from WordNet through CILI identifiers and from Wikidata items. A w
 
 A translation is one row per unordered lexeme pair. It records the number of independent sources, the evidence types (dictionary, Wiktionary, Apertium, alignment, cognate, …) and the least restrictive licence layer among its sources.
 
-Released rows name no sources: each resource is credited once, in [../ATTRIBUTION.md](../ATTRIBUTION.md). Entries and concepts that also exist in Wikidata, the Interlingual Index, GeoNames or Concepticon are linked to them.
+Released rows name no sources: each resource is credited once, in [ATTRIBUTION.md](ATTRIBUTION.md). Entries and concepts that also exist in Wikidata, the Interlingual Index, GeoNames or Concepticon are linked to them.
 
 ### Corpus pairs
 
@@ -224,7 +224,7 @@ Each remaining lemma gets a logistic evidence score. Its features are:
 - presence in Wikipedia;
 - the number of corpora it appears in.
 
-The acceptance threshold for each language is calibrated on samples that we judged by hand, with a target precision of 0.85. Calibrated thresholds:
+The acceptance threshold for each language is calibrated on samples judged by an LLM (Claude Opus 5.5), not by speakers of the languages, with a target precision of 0.85. Calibrated thresholds:
 
 | language | threshold |
 |---|---:|
@@ -234,7 +234,7 @@ The acceptance threshold for each language is calibrated on samples that we judg
 | Tatar | 0.55 |
 | Azerbaijani | 0.52 |
 
-A fixed rule applies until a language has a judged sample. In the judged samples, 64–91 % of the accepted lemmas were correct, depending on the language and the round.
+A fixed rule applies until a language has a judged sample. The LLM judged 64–91 % of the accepted lemmas in the samples as correct, depending on the language and the round.
 
 Accepted lemmas enter the next rebuild as lexemes with their corpus forms.
 
@@ -254,7 +254,7 @@ After the merge, rounds of three inference steps extend the graph. Each step com
 
 ### Thresholds come from a fixed reference
 
-Every acceptance threshold was set against a fixed reference: BabelNet 5.3, used for evaluation only. BabelNet is incomplete, so its *confirmed share* is a lower bound on precision. Each inferred tier is therefore compared with the curated resources measured the same way:
+Every acceptance threshold was set against a fixed reference: BabelNet 5.3, used for evaluation only. Its *confirmed share* is agreement on the links that BabelNet can check, not precision. Each inferred tier is therefore compared with the curated resources measured the same way:
 
 - **Concepts:** a (word, concept) link counts as confirmed when BabelNet lists the word in a synset mapped to that concept's WordNet offset.
 - **Translations:** a word pair counts as confirmed when the two words share a BabelNet synset.
@@ -289,10 +289,10 @@ Confirmed shares, inferred tiers against curated anchors:
 
 | inferred tier | confirmed | curated anchor | confirmed |
 |---|---:|---|---:|
-| A | 60.8 % | Open Multilingual Wordnet | 74.5 % |
-| B | 74.4 % | TatWordNet | 54.3 % |
-| W | 72.8 % | BalkaNet | 47.8 % |
-| | | KeNet | 46.3 % |
+| A | 64.5 % | Open Multilingual Wordnet | 69.7 % |
+| B | 75.4 % | TatWordNet | 54.0 % |
+| W | 71.6 % | BalkaNet | 46.7 % |
+| | | KeNet | 46.2 % |
 
 ### Step 3: translations between Turkic languages
 
@@ -302,7 +302,7 @@ A pair of words in two Turkic languages that is not yet a translation gets two k
 
 **Shared concepts.** The two words share a wordnet sense or an accepted step-2 link.
 
-A pair is accepted in three cases:
+A pair is accepted in three cases. The shares are those measured when the thresholds were set; [EVALUATION.md](EVALUATION.md) has the shares of the accepted links.
 
 | case | confirmed share |
 |---|---:|
@@ -312,7 +312,7 @@ A pair is accepted in three cases:
 
 In the third case, most unconfirmed pairs that we inspected were correct translations that BabelNet lacks.
 
-For comparison, existing translations from Wiktionary were confirmed 76 % of the time, from Apertium 45 % and from flat dictionaries 42 %. Pivot paths alone, with different spellings, stay candidates: they were confirmed only 4–15 % of the time, because pivot words are often ambiguous.
+For comparison, existing translations from Wiktionary were confirmed 75 % of the time, from Apertium 43 % and from other dictionaries 40 %. Pivot paths alone, with different spellings, stay candidates: they were confirmed only 4–15 % of the time, because pivot words are often ambiguous.
 
 ### Step 4: cognates with learned sound correspondences
 
@@ -331,7 +331,7 @@ Raw spelling similarity misses regular sound changes, such as Chuvash *r* for co
 
 Candidates from step 3 are scored with this weighted edit distance. A pair is accepted as a cognate translation when its score is at least 0.75 and the two words share a concept (50–61 % confirmed). Without a shared concept the confirmed share was 29–34 %, below curated Apertium pairs, so such pairs stay candidates.
 
-### Rounds and the precision gate
+### Rounds and the agreement gate
 
 Each round runs steps 2–4 and is measured against BabelNet in the same way as above.
 
@@ -353,25 +353,25 @@ In the build of 21 December 2026:
 
 ## 7. Result
 
-The release build of 21 December 2026 contains:
+The release of 23 December 2026 contains (after the repairs listed in [CHANGES](../CHANGES.md); the counts are those of the paper):
 
-- 1.92 million Turkic lexemes in 33 varieties, out of 3.75 million lexemes in 148 languages in all. The pivot languages are included in the total.
-- 8.75 million Turkic inflected and variant forms.
+- 1.90 million Turkic lexemes in 33 varieties, out of 3.73 million lexemes in 148 languages in all. The pivot languages are included in the total.
+- 8.74 million Turkic inflected and variant forms.
 - 319,505 concepts.
-- 4.93 million direct translation edges and 475,841 inferred Turkic–Turkic translations.
-- 134,157 inferred concept links.
+- 4.91 million direct translation edges and 465,174 inferred Turkic–Turkic translations.
+- 134,007 inferred concept links.
 - 12,287 cognate sets.
 
 By release tier (rows):
 
 | | Open (CC BY-SA 4.0) | GPL add-on | NC add-on (CC BY-NC-SA) |
 |---|---:|---:|---:|
-| Turkic lexemes | 750,564 | 439,209 | 732,966 |
-| translations (direct) | 1,985,584 | 377,043 | 2,569,087 |
-| inferred translations | 475,841 | 0 | 0 |
-| inferred concept links | 134,157 | 0 | 0 |
+| Turkic lexemes | 744,739 | 437,601 | 721,846 |
+| translations (direct) | 1,983,604 | 375,928 | 2,550,612 |
+| inferred translations | 465,174 | 0 | 0 |
+| inferred concept links | 134,007 | 0 | 0 |
 
-Lemmatised corpus words cover 88–96 % of running words in most of the larger languages; Uzbek reaches 78 %. Coverage is lower for the smaller ones, for example 58–64 % for Crimean Tatar, Gagauz, Altai and Khakas.
+Entries and their forms cover 89–95 % of the running words in the corpora of Turkish, Kazakh, Azerbaijani, Bashkir, Chuvash, Sakha, Turkmen and Tuvan, and 77–88 % for eight other languages, among them Uzbek, Tatar and Kyrgyz. Coverage is lower for Gagauz (71 %), Khakas and Southern Altai (64–67 %) and Uyghur (53 %), and very low for South Azerbaijani (10 %).
 
 The figure below follows one word, Turkmen *suw* 'water':
 

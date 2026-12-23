@@ -1,6 +1,6 @@
 """Cut a small, self-contained sample out of a TurkicLex release, for trying the data without the full download.
 
-    python3 scripts/make_sample.py data/turkiclex-2026-12-21 data/sample/turkiclex-sample.nq.gz
+    python3 scripts/make_sample.py data/turkiclex-2026-12-23 data/sample/turkiclex-sample.nq.gz
 
 The sample holds a few basic concepts (water, fire, stone, bird, bread, mother, tongue, eat): every entry that has a
 sense of one of them, with its forms, senses, frequencies and lexicon membership; the translations among these
