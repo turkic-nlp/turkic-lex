@@ -27,7 +27,7 @@ The sample covers eight basic concepts (water, fire, stone, bird, bread, mother,
 
 ## The full data
 
-1. **Download** the release (3.6 GB) and unpack it into `data/`, so that you have `data/turkiclex-<date>/open/…`. Download link: [10.5281/zenodo.25495881](https://zenodo.org/doi/10.5281/zenodo.25495881)
+1. **Download** the release (3.6 GB) and unpack it into `data/`, so that you have `data/turkiclex-<date>/open/…`. Download link: [10.5281/zenodo.25563645](https://zenodo.org/doi/10.5281/zenodo.25563645)
 2. **Load** it into a local store, then test and serve it as above:
 
 ```bash
