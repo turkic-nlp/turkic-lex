@@ -1,0 +1,429 @@
+{
+ "_comment": "Step 1b (converters/corpora/corpus_lexemes.py): per-language rules for new lexemes from corpora. Every language gets '_default'; its own entry overrides keys. scripts: the script(s) the Apertium FST / Glot500 models of TurkicNLP read (other-script words are dropped, or transliterated with 'translit'). own_letters: letters that only this language has among its same-script neighbours: a word with one is never rejected as a neighbour's word. neighbours: languages whose lexemes (by CTS spelling) are taken as contamination when a word is not analysed by the FST and not already in this language. foreign_pattern / foreign_inflection / foreign_lemma / verb_morph: regular expressions (see the code). verb_citation: the endings of the dictionary form of verbs (stem + ending, the right one is picked by the corpus/graph, else by vowel harmony); null = learned from the verbs already in the graph. min_freq: 'auto' = 5 below 20M running words, 10 below 200M, else 20 or 0.1 per million if more. analyser: false = TurkicNLP has no model for the language (skipped). Review notes per language go under 'notes'. verb_citation [] = the language's dictionaries cite verbs by their stem (no ending added); a verb whose stem is already a VERB lexeme keeps it either way. Values set Dec 18 from the verbs in the graph (sampled per language): learned endings were unreliable where sources mix stems and infinitives. Dec 19 additions: neural_new false = no new lemmas from the neural model alone; reject_russian (default true, Cyrillic languages): a new lemma identical to a Russian lexeme is left out; fold_extra: extra letter folds for the misspelling check. new_lemma_needs: a new lemma must contain one of these letters. verb_form_suffixes: regex for inflection at the end of a new verb's stem; with it removed, a known verb -> rejected. accept_score: threshold on the evidence score of a new lemma (corpus_lexemes.score_lemma); set per language from judged review samples with python3 -m evaluation.calibrate_corpus_lexemes. voice_before_vowel: a stem-final қ/к/п (q/k/p) is voiced before a vowel-initial citation ending. doc_foreign: regex of a neighbour language's marks; converters.corpora.mono drops a document with 3+ hits (used at counting time).",
+ "_default": {
+  "scripts": null,
+  "own_letters": "",
+  "neighbours": null,
+  "foreign_pattern": null,
+  "foreign_inflection": null,
+  "foreign_lemma": null,
+  "verb_morph": null,
+  "verb_citation": null,
+  "min_freq": "auto",
+  "analyser": true,
+  "translit": null,
+  "reject_russian": true,
+  "neural_new": true,
+  "exclude_corpora": [],
+  "cite_replace": {},
+  "new_lemma_needs": "",
+  "verb_form_suffixes": "",
+  "accept_score": null,
+  "voice_before_vowel": false,
+  "doc_foreign": ""
+ },
+ "_neighbours_by_script": {
+  "Latn": [
+   "tur",
+   "aze",
+   "uzb",
+   "tuk",
+   "kaa"
+  ],
+  "Cyrl": [
+   "kaz",
+   "kir",
+   "tat",
+   "bak",
+   "chv"
+  ],
+  "Arab": []
+ },
+ "tuk": {
+  "scripts": [
+   "Latn"
+  ],
+  "own_letters": "ňžý",
+  "neighbours": [
+   "kaz",
+   "kaa",
+   "uzb",
+   "tur",
+   "aze",
+   "kir"
+  ],
+  "foreign_pattern": "sh|ch|gh|[bcçdfghjklmnňprsştwzž]ý(?:[bcçdfghjklmnňprsştwzž]|$)|y[aeiouäöü]",
+  "foreign_inflection": "^(?:tar|dar|ter|der|tary|dary|teri|deri)|ng$",
+  "foreign_lemma": "[bcçdfghjklmnňprsştwzž](?:tar|ter)$",
+  "verb_morph": "(ýar|ýär|ýan|ýän|dy|di|dyr|dir|yp|ip|up|üp|mak|mek|mag|meg|jak|jek|maly|meli|sa|se)$",
+  "verb_citation": [
+   "mak",
+   "mek"
+  ],
+  "notes": "Kazakh/Uzbek Latin in Turkmen web text: sh/ch digraphs, ý as a vowel (jýrek), y + vowel (dunya), Kazakh plural -tar/-ter, genitive -ng. Reviewed Dec 15: ~73% ok. Dec 20 judged sample (260): 73% ok; Kazakh Latin words still (bastama, baspana, aýyl, jumysker), compound -aý- forms taken for verbs (galaýmak, alaýmak: verb_form_suffixes), the aorist -r dropped (artdymak). Score threshold 0.85 gives 85%.",
+  "verb_form_suffixes": "[aä]ý",
+  "accept_score": 0.85,
+  "doc_foreign": "\\b(?:jáne|úshin|qazaq\\w*|boıynsha|týraly|deıin|sondaı|arqyly|barlyq|ǵana)\\b|ǵ"
+ },
+ "tur": {
+  "scripts": [
+   "Latn"
+  ],
+  "neighbours": [],
+  "verb_citation": [
+   "mak",
+   "mek"
+  ],
+  "notes": "Turkish corpora are clean (GlotLID dropped 0.02%); shared vocabulary with Azerbaijani is not contamination. Dec 19 review: neural new lemmas were almost all typos / ASCII spellings (goturmek, secenek) or invented verbs: off.",
+  "neural_new": false,
+  "verb_form_suffixes": "[ae]|[dt][ıiuü]"
+ },
+ "aze": {
+  "scripts": [
+   "Latn"
+  ],
+  "own_letters": "əq",
+  "neighbours": [
+   "tur",
+   "tuk",
+   "uzb"
+  ],
+  "verb_citation": [
+   "maq",
+   "mək"
+  ],
+  "verb_form_suffixes": "[aə]|[dt][ıiuü]",
+  "notes": "Dec 19 review: ~80% ok; potential / past forms taken for verbs (verəmək, olamaq, dəyərləndimək) -> verb_form_suffixes. Dec 20 judged sample (260): 81% ok; -dir- causatives and the aorist -r cut off (qiymətləndimək, göndəmək): candidates with -r now. Score threshold 0.52.",
+  "accept_score": 0.52
+ },
+ "uzb": {
+  "scripts": [
+   "Latn"
+  ],
+  "own_letters": "ʼʻ",
+  "neighbours": [
+   "tur",
+   "aze",
+   "tuk",
+   "kaa"
+  ],
+  "verb_citation": [
+   "moq"
+  ],
+  "translit": {
+   "Cyrl": "uzb_cyr_lat"
+  },
+  "notes": "Uzbek Cyrillic counts (FineWeb-2 uzn_Cyrl, 1.35M documents) are transliterated to Latin and added. Dec 19 review: x/h misspellings (xamma, axamiyat, xaqiqat) are folded onto the known word. Dec 20 judged sample (260): 73% ok; misspellings (muamo, mamalakat, khizmat), words without oʻ (bulmoq, uynamoq), and output in the matching-key spelling (ajratgiç): the written spelling is now analysed and output. Score threshold 0.97.",
+  "fold_extra": {
+   "x": "h",
+   "q": "k"
+  },
+  "accept_score": 0.97
+ },
+ "kaa": {
+  "scripts": [
+   "Latn"
+  ],
+  "own_letters": "ǵńúw",
+  "neighbours": [
+   "uzb",
+   "tur",
+   "aze",
+   "tuk"
+  ],
+  "verb_citation": [
+   "ıw",
+   "iw"
+  ],
+  "voice_before_vowel": true,
+  "notes": "Dec 20 judged sample (86): accepted 77% ok; Kazakh forms (bastaw), nouns cited as verbs (baslamaw)."
+ },
+ "crh": {
+  "scripts": [
+   "Latn"
+  ],
+  "own_letters": "",
+  "neighbours": [
+   "tur",
+   "aze",
+   "tuk",
+   "uzb",
+   "kaa",
+   "kaz",
+   "tat",
+   "kir"
+  ],
+  "verb_citation": [
+   "maq",
+   "mek"
+  ],
+  "foreign_pattern": "j|w",
+  "foreign_inflection": "^(?:tar|dar|ter|der|tary|dary|teri|deri)",
+  "foreign_lemma": "[bcçdfgğhjklmnñpqrsştvxz](?:tar|ter)$",
+  "notes": "Dec 19 review: HPLT 'Crimean Tatar' neural lemmas were mostly Kazakh 2021 Latin (jürek, qurılıs, zañnama, orıstar): Kazakh/Tatar/Kyrgyz are neighbours, j/w (Kazakh ж/у) and the plural -tar/-ter are foreign. Even after the GlotLID filter, HPLT crh_Latn is mostly Kazakh 2021 Latin (körsetkişi, qızmetker, auıl): it is not used for new lexemes (Wikipedia, FineWeb-2 Cyrillic and news are).",
+  "exclude_corpora": [
+   "mono-hplt-crh_Latn"
+  ],
+  "verb_form_suffixes": "[ae]|[dt][ıiuü]",
+  "doc_foreign": "\\b(?:jáne|jäne|úshin|üşin|qazaq\\w*|boıynsha|boyınşa|týraly|turalı|osy|osı|arqyly|arqılı|barlyq|barlıq|memlekettik|biraq|jatqan|emes|jıl\\w*|joq)\\b|ǵ"
+ },
+ "gag": {
+  "scripts": [
+   "Latn"
+  ],
+  "own_letters": "äţê",
+  "neighbours": [
+   "tur",
+   "aze",
+   "tuk"
+  ],
+  "verb_citation": [
+   "maa",
+   "mää"
+  ],
+  "verb_form_suffixes": "[aeä]|[dt][ıiuü]",
+  "doc_foreign": "\\b(?:menen|dep|jana|jok|birok|bolup|bolso|turgan|emes|anan|üçün|degen|boluşu|kyrgyz\\w*|qazaq\\w*)\\b",
+  "notes": "Dec 21 coverage check: FineWeb-2 'Gagauz' holds Kyrgyz / Kazakh Latin text (menen, dep, jana, bolup): doc_foreign."
+ },
+ "klj": {
+  "scripts": [
+   "Latn"
+  ],
+  "neighbours": [
+   "tur",
+   "aze"
+  ],
+  "verb_citation": [
+   "maq",
+   "mək"
+  ],
+  "analyser": false,
+  "notes": "TurkicNLP's Khalaj analysis needs an LLM model; no corpus either: skipped."
+ },
+ "kaz": {
+  "scripts": [
+   "Cyrl"
+  ],
+  "own_letters": "әғқұһі",
+  "neighbours": [
+   "kir",
+   "tat",
+   "bak",
+   "kaa"
+  ],
+  "verb_citation": [
+   "у"
+  ],
+  "cite_replace": {
+   "йу": "ю",
+   "йү": "ю"
+  },
+  "notes": "Dec 19 review: ~85% ok after the generic fixes; stems in -й take -ю (көбею, тою). Dec 20 review (judged sample): FST stems in -қ/-к/-п got unvoiced citations (шықу, тақу, сөку for шығу, тағу, сөгу): voice_before_vowel; misspellings with a lost special letter (крсету, олдану) or a single for a double letter (зертеу) are folded onto the known word. Dec 20 judged sample (227): 70% ok, no score cut reaches 85% (the highest scores were the unvoiced FST verbs): re-judge after the next run. Second judged sample (167): accepted lemmas 81% ok (70% before); the score does not separate good from bad here (no cut reaches 85%), so the fixed rule stays. Remaining errors: misspellings no fold catches (тәжірбие, министірлік), truncated Russian loans (ведомос, машинис), negated/derived verb forms.",
+  "voice_before_vowel": true
+ },
+ "kir": {
+  "scripts": [
+   "Cyrl"
+  ],
+  "neighbours": [
+   "kaz",
+   "tat",
+   "bak",
+   "sah",
+   "tyv",
+   "alt"
+  ],
+  "notes": "Dec 20 judged sample (260): 75% ok; voicing (тапуу for табуу, чыкуу for чыгуу), Russian words and inflected Russian forms, misspellings. Score threshold 0.73.",
+  "verb_citation": [
+   "уу",
+   "үү",
+   "оо",
+   "өө"
+  ],
+  "voice_before_vowel": true,
+  "accept_score": 0.73
+ },
+ "tat": {
+  "scripts": [
+   "Cyrl"
+  ],
+  "own_letters": "җ",
+  "neighbours": [
+   "kaz",
+   "bak",
+   "chv",
+   "kir"
+  ],
+  "verb_citation": [
+   "у",
+   "ү"
+  ],
+  "cite_replace": {
+   "йу": "ю",
+   "йү": "ю"
+  },
+  "voice_before_vowel": true,
+  "notes": "Dec 20 second judged sample (135): accepted lemmas 91% ok after the voicing fix (64% before); score threshold 0.55 (88%). Remaining: hyphenated free compounds (now rejected), Russian words.",
+  "accept_score": 0.55
+ },
+ "bak": {
+  "scripts": [
+   "Cyrl"
+  ],
+  "own_letters": "ҙҫҡ",
+  "neighbours": [
+   "tat",
+   "kaz",
+   "kir"
+  ],
+  "verb_citation": [
+   "ыу",
+   "еү",
+   "у",
+   "ү"
+  ],
+  "foreign_lemma": "[^аәоөыеэиуүюяё][уү]$",
+  "notes": "Dec 19 review: ~75% ok; Tatar verb forms (ису, былу, типу: Bashkir иҫеү, булыу, тибеү): a new lemma with у/ү right after a consonant is Tatar. Dec 20 judged sample (91): accepted 71% ok; near-threshold 32%.",
+  "voice_before_vowel": true
+ },
+ "chv": {
+  "scripts": [
+   "Cyrl"
+  ],
+  "own_letters": "ӑӗҫӳ",
+  "neighbours": [
+   "tat",
+   "bak"
+  ],
+  "verb_citation": []
+ },
+ "sah": {
+  "scripts": [
+   "Cyrl"
+  ],
+  "own_letters": "ҕҥһ",
+  "neighbours": [
+   "kir",
+   "tyv"
+  ],
+  "verb_citation": [],
+  "neural_new": false,
+  "notes": "Dec 19 review: neural new lemmas ~30% ok (nouns tagged VERB, truncated stems, Russian words): off; FST lemmas and new forms of known lemmas stay."
+ },
+ "tyv": {
+  "scripts": [
+   "Cyrl"
+  ],
+  "neighbours": [
+   "kir",
+   "sah",
+   "alt",
+   "kjh"
+  ],
+  "verb_citation": [],
+  "voice_before_vowel": true
+ },
+ "kjh": {
+  "scripts": [
+   "Cyrl"
+  ],
+  "own_letters": "ӌ",
+  "neighbours": [
+   "tyv",
+   "alt",
+   "kir"
+  ],
+  "voice_before_vowel": true
+ },
+ "alt": {
+  "scripts": [
+   "Cyrl"
+  ],
+  "own_letters": "ј",
+  "neighbours": [
+   "kir",
+   "tyv",
+   "kjh",
+   "kaz"
+  ],
+  "voice_before_vowel": true
+ },
+ "krc": {
+  "scripts": [
+   "Cyrl"
+  ],
+  "neighbours": [
+   "kaz",
+   "kir",
+   "tat"
+  ],
+  "verb_citation": [],
+  "voice_before_vowel": true
+ },
+ "kum": {
+  "scripts": [
+   "Cyrl"
+  ],
+  "neighbours": [
+   "kaz",
+   "kir",
+   "tat"
+  ],
+  "verb_citation": [
+   "макъ",
+   "мек"
+  ]
+ },
+ "nog": {
+  "scripts": [
+   "Cyrl"
+  ],
+  "neighbours": [
+   "kir",
+   "tat",
+   "bak"
+  ],
+  "notes": "Kazakh is not a neighbour here: Nogai shares most of its vocabulary with it.",
+  "verb_citation": [
+   "ув",
+   "юв"
+  ],
+  "voice_before_vowel": true
+ },
+ "uig": {
+  "scripts": [
+   "Arab"
+  ],
+  "neighbours": [],
+  "verb_citation": [
+   "ماق",
+   "مەك"
+  ],
+  "foreign_pattern": "ٴ|ء|ع|ه|^[اەوۇۆۈېى]",
+  "foreign_lemma": "[^اەوۇۆۈېىي](?:تار|تەر|دار|دەر)$",
+  "foreign_inflection": "^(?:تار|تەر|دار|دەر)",
+  "notes": "Dec 19 review: Uyghur web text holds Kazakh in Arabic script (قىزمەتكەر, ۇكىمەت, ٴتىل): its hamza marks ٴ ء, ع for ғ, Arabic ه, a word starting with a bare vowel letter (Uyghur writes ئ first) and the plural -تار/-تەر are foreign. The FST echoed every Latin/Cyrillic word as a lemma (71k on the first run): fixed in the code. GlotLID was given no Kazakh-Arabic label, so such documents were not filtered when counting; until a recount, a new Uyghur lemma needs a letter Kazakh Arabic script does not use (ې ۆ ۈ ئ غ ھ خ). Dec 20 judged sample (128): accepted 76% ok; Arabic presentation forms and tatweel in the written forms (ﺋﺎﻣﺎﺯﻭﻥ, ھۆكۆمـەت): now repaired by translit.fix; variant spellings (ھۆكۇمەت, سېستىم).",
+  "new_lemma_needs": "ېۆۈئغھخ",
+  "doc_foreign": "ٴ|ء|\\bع|ح"
+ },
+ "ota": {
+  "scripts": [
+   "Arab"
+  ],
+  "neighbours": [],
+  "verb_citation": [
+   "مق",
+   "مك"
+  ],
+  "analyser": false,
+  "notes": "Dec 19: TurkicNLP's Ottoman analysis needs an LLM model (TURKICNLP_LLM_MODEL); 109 words only: skipped."
+ },
+ "cjs": {
+  "analyser": false,
+  "notes": "TurkicNLP has no Shor model; the corpus is tiny (25 FineWeb-2 documents)."
+ },
+ "azb": {
+  "analyser": false,
+  "notes": "TurkicNLP has no South Azerbaijani analyser."
+ }
+}

@@ -78,6 +78,17 @@ More examples are in [`queries/`](queries/), and the server lists them in a drop
 
 ![How TurkicLex is built](docs/figures/pipeline-overview.svg)
 
+## Build the next version
+
+[`pipeline/`](pipeline/) holds the code that builds the graph. It can start from a published release and add new dictionaries, corpora or languages to it, or rebuild everything from the sources:
+
+```bash
+cd pipeline && python3 -m pip install -r requirements.txt
+VERSION=2027-06-01 ./run.sh extend ../data/turkiclex-2026-12-23     # published release + new sources
+```
+
+[pipeline/README.md](pipeline/README.md) shows how to add a source.
+
 ## Documentation
 
 - [docs/DATA.md](docs/DATA.md): data model, files, identifiers, licence tiers, confidence values.
@@ -91,6 +102,7 @@ More examples are in [`queries/`](queries/), and the server lists them in a drop
 ```
 README.md  CHANGES.md  LICENSE  LICENSES/  requirements.txt
 scripts/   load.py (load into a local store), serve.py (SPARQL endpoint + editor), test_queries.py, make_sample.py
+pipeline/  code that builds the graph: converters, merging, inference, export, tests
 queries/   example SPARQL queries (*.rq) with the results they are expected to give
 data/      sample/ (small sample, in the repository); turkiclex-<date>/ (full release, downloaded separately)
 docs/      DATA.md, METHOD.md, EVALUATION.md, ATTRIBUTION.md, figures/

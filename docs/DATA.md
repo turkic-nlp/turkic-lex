@@ -27,7 +27,7 @@ Each row is in exactly one tier. The tier is the least restrictive licence among
 | tier | licence | folder | triples | Turkic entries |
 |---|---|---|---:|---:|
 | Open | CC BY-SA 4.0 | `open/` (except `entities`) | 119,675,686 | 744,739 |
-| Open, named entities | CC BY-SA 4.0 | `open/entities.nq.gz` | 54,774,143 | — |
+| Open, named entities | CC BY-SA 4.0 | `open/entities.nq.gz` | 54,888,381 | — |
 | GPL add-on | GPL-3.0 | `gpl/` | 12,687,052 | 437,601 |
 | NC add-on | CC BY-NC-SA 4.0 | `nc/` | 41,144,953 | 721,846 |
 | Links | CC BY-SA 4.0 | `links/` | 5,791,586 | — |
@@ -73,7 +73,7 @@ The folder also contains:
 | concept | `…/concept/{ILI id}`, else `…/concept/c{hash}` | `https://w3id.org/turkiclex/concept/i115069` |
 | translation link | `…/link/t{hash}`, inferred `…/link/i{hash}` | |
 | cognate set | `…/cognate/{hash}` | |
-| named entity | `…/entity/{Wikidata Q-id}` | `https://w3id.org/turkiclex/entity/Q283` |
+| named entity | `…/entity/{Wikidata Q-id}`; names without a Wikidata item: `…/entity/n{hash}` | `https://w3id.org/turkiclex/entity/Q283` |
 
 Notes on the patterns:
 
@@ -116,4 +116,4 @@ The ShareAlike terms of those resources apply to the respective tiers. If you us
 
 ## Build
 
-The release was exported from the merged TurkicLex tables of 21 December 2026, cleaned on 22 and 23 December ([CHANGES](../CHANGES.md)), with `scripts/export_kg.py` and `scripts/write_attribution.py` of the TurkicLex build repository. How the merged tables are built is described in [METHOD.md](METHOD.md).
+The release was exported from the merged TurkicLex tables of 21 December 2026, cleaned on 22 and 23 December ([CHANGES](../CHANGES.md)), with `export_kg.py`. The code is in the folder `pipeline/` of the [TurkicLex repository](https://github.com/turkic-nlp/turkic-lex/tree/main/pipeline); it can also extend this release with new sources. How the merged tables are built is described in [METHOD.md](METHOD.md).

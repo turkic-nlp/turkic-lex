@@ -1,0 +1,5 @@
+duckdb>=1.3
+pyarrow>=14
+pytest
+numpy
+# optional: orjson (faster JSON), pymupdf (PDF dictionaries), eflomal (word alignment), zstandard (corpora), turkicnlp (entries from corpora)

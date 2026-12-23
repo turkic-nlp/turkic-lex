@@ -1,0 +1,70 @@
+{
+ "_comment": "Licence-layer decisions applied in the merge (converters/merge/build.py) on top of the layer that each converter writes. 'nc': rows of these sources marked 'eval' become 'nc' (licence not stated or unclear: non-commercial add-on). 'eval': never released. 'core': open. Keys are data/interim folder names.",
+ "nc": [
+  "gh-uyghur-chinese",
+  "gh-tyv-rus",
+  "gh-lugat-crh",
+  "gh-izohli-uzb",
+  "gh-karakalpak",
+  "gh-kkru",
+  "gh-tonga-starling",
+  "gh-wordlists",
+  "eng-kaz",
+  "sostik-kjh",
+  "khakbooks-rus-kjh",
+  "karaim-multidict",
+  "uighurdictionary",
+  "livingdict-kum",
+  "ajapsozluk-tuk",
+  "gagauz-online",
+  "sozluk1-tuk-en",
+  "align-sozluk1",
+  "bitext-sozluk1",
+  "peacecorps-tuk",
+  "straughn-sah-en",
+  "enedilim-tk",
+  "uyghur-advanced-dict",
+  "turk-tili",
+  "balkanet-twn",
+  "cognet",
+  "qazan",
+  "align-yaturk",
+  "bitext-yaturk",
+  "align-bgpu",
+  "bitext-bgpu",
+  "align-kjh-rus",
+  "bitext-kjh-rus",
+  "align-sah-rus",
+  "bitext-sah-rus",
+  "opus-dic",
+  "mono-hfmono",
+  "ud",
+  "treebanks-extra",
+  "yudakhin-ru-ky"
+ ],
+ "nc_reasons": {
+  "ud": "Turkish-IMST is CC BY-NC-SA 3.0",
+  "treebanks-extra": "silver treebanks derived from Turkish-IMST (CC BY-NC-SA)",
+  "align-kjh-rus": "Khakas-Russian corpus reuses the TIL corpus (CC BY-NC-SA 4.0)",
+  "bitext-kjh-rus": "Khakas-Russian corpus reuses the TIL corpus (CC BY-NC-SA 4.0)",
+  "opus-dic": "OPUS corpora without a known licence",
+  "mono-hfmono": "word counts only; Nogai unified corpus CC BY-NC, Karakalpak corpus licence not stated",
+  "_default": "licence not stated or unclear"
+ },
+ "eval": [
+  "muse-tur",
+  "kuriyozov-dicts",
+  "krc-vocabulary"
+ ],
+ "eval_reasons": {
+  "muse-tur": "CC BY-NC-ND 4.0: no derivatives",
+  "kuriyozov-dicts": "machine-translated, partly derived from MUSE (CC BY-NC-ND)",
+  "krc-vocabulary": "copyrighted monograph"
+ },
+ "core": [
+  "news-corpus"
+ ],
+ "core_reasons": {
+  "news-corpus": "word-form counts only, no text"
+ }
+}

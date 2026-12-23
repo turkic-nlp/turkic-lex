@@ -1,0 +1,2000 @@
+{
+ "_comment": "Every input source of the TurkicLex release that can be fetched or read by a converter. 'layer' decides which release part the data may end up in; config/layer_overrides.json has the final word. 'kind': url = fixed files; template = expanded by scripts/download.py from config/languages.json or a list; github_repo, hf_dataset = repositories; local_copy = copied by scripts/collect_local.py; manual = see 'instructions'.",
+ "layers": {
+  "core": {
+   "licence": "CC BY-SA 4.0",
+   "description": "open release; accepts CC BY-SA, CC BY and CC0 inputs"
+  },
+  "cc0": {
+   "licence": "CC0 1.0",
+   "description": "open release, public domain"
+  },
+  "gpl": {
+   "licence": "GPL-3.0",
+   "description": "GPL add-on"
+  },
+  "nc": {
+   "licence": "CC BY-NC-SA 4.0",
+   "description": "non-commercial add-on: non-commercial sources and sources without a clear licence"
+  },
+  "eval": {
+   "licence": "not redistributed",
+   "description": "never released"
+  }
+ },
+ "sources": [
+  {
+   "id": "wiktextract-en",
+   "group": "wiktionary",
+   "name": "Full English Wiktionary extraction (wiktextract)",
+   "kind": "url",
+   "files": [
+    {
+     "url": "https://kaikki.org/dictionary/raw-wiktextract-data.jsonl.gz",
+     "size_hint_mb": 2900
+    }
+   ],
+   "licence": "CC BY-SA 4.0 (Wiktionary content)",
+   "layer": "core",
+   "large": true
+  },
+  {
+   "id": "wiktextract-tr",
+   "group": "wiktionary",
+   "name": "Turkish Wiktionary extraction (wiktextract)",
+   "kind": "url",
+   "files": [
+    {
+     "url": "https://kaikki.org/trwiktionary/raw-wiktextract-data.jsonl.gz",
+     "size_hint_mb": 44,
+     "verify": true
+    }
+   ],
+   "licence": "CC BY-SA 4.0 (Wiktionary content)",
+   "layer": "core"
+  },
+  {
+   "id": "wiktextract-ru",
+   "group": "wiktionary",
+   "name": "Russian Wiktionary extraction (wiktextract)",
+   "kind": "url",
+   "files": [
+    {
+     "url": "https://kaikki.org/ruwiktionary/raw-wiktextract-data.jsonl.gz",
+     "size_hint_mb": 295,
+     "verify": true
+    }
+   ],
+   "licence": "CC BY-SA 4.0 (Wiktionary content)",
+   "layer": "core"
+  },
+  {
+   "id": "wiktextract-fr",
+   "group": "wiktionary",
+   "name": "French Wiktionary extraction (wiktextract)",
+   "kind": "url",
+   "files": [
+    {
+     "url": "https://kaikki.org/frwiktionary/raw-wiktextract-data.jsonl.gz",
+     "filename": "raw-wiktextract-data.jsonl.gz",
+     "size_hint_mb": 703
+    }
+   ],
+   "licence": "CC BY-SA 4.0 (Wiktionary content)",
+   "layer": "core"
+  },
+  {
+   "id": "wiktextract-de",
+   "group": "wiktionary",
+   "name": "German Wiktionary extraction (wiktextract)",
+   "kind": "url",
+   "files": [
+    {
+     "url": "https://kaikki.org/dewiktionary/raw-wiktextract-data.jsonl.gz",
+     "filename": "raw-wiktextract-data.jsonl.gz",
+     "size_hint_mb": 298
+    }
+   ],
+   "licence": "CC BY-SA 4.0 (Wiktionary content)",
+   "layer": "core"
+  },
+  {
+   "id": "dbnary-tr",
+   "group": "wiktionary",
+   "name": "DBnary Turkish edition (OntoLex, sense-disambiguated translations)",
+   "kind": "manual",
+   "instructions": "Download tr_dbnary_ontolex.ttl.bz2 and tr_dbnary_enhancement.ttl.bz2 from https://kaiko.getalp.org/static/ontolex/latest/ into data/raw/dbnary/.",
+   "licence": "CC BY-SA (Wiktionary content)",
+   "layer": "core",
+   "path": "dbnary"
+  },
+  {
+   "id": "apertium-bidix",
+   "group": "translation",
+   "name": "Apertium bilingual dictionaries (Turkic-Turkic and Turkic-English pairs)",
+   "kind": "template",
+   "template": "apertium_bidix",
+   "url": "https://raw.githubusercontent.com/apertium/apertium-{pair}/HEAD/apertium-{pair}.{pair}.dix",
+   "file_overrides": {
+    "tat-kir": "apertium-tt-ky.tt-ky.dix"
+   },
+   "pairs": [
+    "chv-tat",
+    "chv-tur",
+    "crh-tur",
+    "kaz-kaa",
+    "kaz-kir",
+    "kaz-kum",
+    "kaz-sah",
+    "kaz-tat",
+    "kaz-tur",
+    "kaz-tyv",
+    "kaz-uig",
+    "kir-uzb",
+    "nog-kaz",
+    "tat-bak",
+    "tat-kaa",
+    "tat-kir",
+    "tuk-tur",
+    "tur-aze",
+    "tur-kir",
+    "tur-tat",
+    "tur-uzb",
+    "uig-tur",
+    "uzb-kaa",
+    "eng-kaz",
+    "eng-kir",
+    "sah-eng",
+    "tat-eng",
+    "tur-eng"
+   ],
+   "licence": "GPL-3.0",
+   "layer": "gpl"
+  },
+  {
+   "id": "apertium-mono",
+   "group": "translation",
+   "name": "Apertium monolingual lexicons (lemma + POS stems)",
+   "kind": "template",
+   "template": "apertium_mono",
+   "url": "https://raw.githubusercontent.com/apertium/apertium-{lang}/HEAD/apertium-{lang}.{lang}.{ext}",
+   "langs": [
+    "tur",
+    "aze",
+    "uzb",
+    "kaz",
+    "kir",
+    "tuk",
+    "tat",
+    "bak",
+    "uig",
+    "crh",
+    "chv",
+    "sah",
+    "kaa",
+    "gag",
+    "krc",
+    "kum",
+    "nog",
+    "tyv",
+    "kjh",
+    "alt"
+   ],
+   "exts": [
+    "lexc",
+    "dix"
+   ],
+   "licence": "GPL-3.0",
+   "layer": "gpl"
+  },
+  {
+   "id": "wikidata-lexemes",
+   "group": "wikidata",
+   "name": "Wikidata Lexemes dump",
+   "kind": "url",
+   "files": [
+    {
+     "url": "https://dumps.wikimedia.org/wikidatawiki/entities/latest-lexemes.json.bz2"
+    }
+   ],
+   "licence": "CC0 1.0",
+   "layer": "cc0"
+  },
+  {
+   "id": "kenet",
+   "group": "wordnet",
+   "name": "KeNet Turkish WordNet",
+   "kind": "url",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/StarlangSoftware/TurkishWordNet/master/kenet.xml",
+     "size_hint_mb": 54
+    }
+   ],
+   "licence": "GPL-3.0",
+   "layer": "gpl"
+  },
+  {
+   "id": "tatwordnet",
+   "group": "wordnet",
+   "name": "TatWordNet (RDF, OntoLex)",
+   "kind": "url",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/LLOD-Ru/TatWordNet/main/tatwordnet.ttl.zip",
+     "size_hint_mb": 7
+    }
+   ],
+   "licence": "CC BY-SA 4.0",
+   "layer": "core"
+  },
+  {
+   "id": "uzwordnet",
+   "group": "wordnet",
+   "name": "UZWORDNET",
+   "kind": "url",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/LDKR-Group/UzWordnet/master/files/uzwordnet_ili.xml",
+     "size_hint_mb": 15
+    },
+    {
+     "url": "https://raw.githubusercontent.com/LDKR-Group/UzWordnet/master/files/uzwordnet.xml",
+     "size_hint_mb": 17
+    }
+   ],
+   "licence": "CC BY-SA 4.0 (additions) over the WordNet licence",
+   "layer": "core"
+  },
+  {
+   "id": "omw-wikt",
+   "group": "wordnet",
+   "name": "Extended Open Multilingual Wordnet, Wiktionary-derived (Bond & Foster 2013)",
+   "kind": "template",
+   "template": "omw_wikt",
+   "url": "https://raw.githubusercontent.com/omwn/omw-data/main/wns/wikt/wn-wikt-{code}.tab",
+   "codes": [
+    "tur",
+    "aze",
+    "uzb",
+    "kaz",
+    "kir",
+    "tuk",
+    "tat",
+    "bak",
+    "uig",
+    "crh",
+    "chv",
+    "sah",
+    "kaa",
+    "gag",
+    "krc",
+    "kum",
+    "nog",
+    "tyv",
+    "kjh",
+    "alt",
+    "ota",
+    "chg",
+    "otk",
+    "rus",
+    "eng",
+    "deu",
+    "fra"
+   ],
+   "extra_files": [
+    "https://raw.githubusercontent.com/omwn/omw-data/main/wns/wikt/LICENSE"
+   ],
+   "licence": "CC BY-SA 3.0",
+   "layer": "core"
+  },
+  {
+   "id": "oewn",
+   "group": "wordnet",
+   "name": "Open English WordNet 2025 (plus)",
+   "kind": "url",
+   "files": [
+    {
+     "url": "https://github.com/globalwordnet/english-wordnet/releases/download/2025-edition/english-wordnet-2025-plus.ttl.gz",
+     "size_hint_mb": 20
+    },
+    {
+     "url": "https://github.com/globalwordnet/english-wordnet/releases/download/2025-edition/english-wordnet-2025-plus.xml.gz",
+     "size_hint_mb": 13
+    }
+   ],
+   "licence": "CC BY 4.0",
+   "layer": "core"
+  },
+  {
+   "id": "cili",
+   "group": "wordnet",
+   "name": "Collaborative Interlingual Index",
+   "kind": "url",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/globalwordnet/cili/master/ili.ttl",
+     "size_hint_mb": 16
+    },
+    {
+     "url": "https://raw.githubusercontent.com/globalwordnet/cili/master/ili-map-pwn30.tab"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/globalwordnet/cili/master/ili-map-pwn31.tab"
+    },
+    {
+     "url": "https://github.com/globalwordnet/cili/releases/download/v1.0/cili.tsv.xz"
+    }
+   ],
+   "licence": "CC BY 4.0",
+   "layer": "core"
+  },
+  {
+   "id": "savelyevturkic",
+   "group": "comparative",
+   "name": "Lexibank savelyevturkic (CLDF)",
+   "kind": "url",
+   "files": [
+    {
+     "url": "https://codeload.github.com/lexibank/savelyevturkic/zip/HEAD",
+     "filename": "savelyevturkic.zip"
+    }
+   ],
+   "licence": "CC BY 4.0",
+   "layer": "core"
+  },
+  {
+   "id": "northeuralex",
+   "group": "comparative",
+   "name": "NorthEuraLex (CLDF)",
+   "kind": "url",
+   "files": [
+    {
+     "url": "https://codeload.github.com/lexibank/northeuralex/zip/HEAD",
+     "filename": "northeuralex.zip"
+    }
+   ],
+   "licence": "CC BY 4.0",
+   "layer": "core"
+  },
+  {
+   "id": "uyghur-wordnet",
+   "group": "wordnet",
+   "name": "English-Uyghur WordNet dataset (Abiderexiti & Sun 2019)",
+   "kind": "url",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/kaharjan/uywordnet/master/dataset.rar",
+     "verify": true
+    }
+   ],
+   "licence": "CC BY-NC-SA 4.0 (repository README)",
+   "layer": "nc"
+  },
+  {
+   "id": "cognet",
+   "group": "eval",
+   "name": "CogNet cognate database",
+   "kind": "url",
+   "files": [
+    {
+     "url": "https://codeload.github.com/kbatsuren/CogNet/zip/HEAD",
+     "filename": "CogNet.zip",
+     "size_hint_mb": 90
+    }
+   ],
+   "licence": "unclear (no licence file)",
+   "layer": "nc"
+  },
+  {
+   "id": "enedilim-tk",
+   "group": "dictionary",
+   "name": "Turkmen Enedilim dictionary",
+   "kind": "local_copy",
+   "licence": "check (see dictionaries/README.md)",
+   "layer": "nc",
+   "local_copy": [
+    {
+     "glob": "../dictionaries/tk_enedilim_dictionary.json",
+     "base": "../dictionaries"
+    }
+   ]
+  },
+  {
+   "id": "turkicnlp-lexicons",
+   "group": "local",
+   "name": "TurkicNLP closed-class lexicons (22 languages)",
+   "kind": "local_copy",
+   "local_copy": [
+    {
+     "glob": "../turkicnlp/turkicnlp/resources/lexicons/*",
+     "base": "../turkicnlp/turkicnlp/resources/lexicons"
+    },
+    {
+     "glob": "../resources/grammar_sources/sources/grammar/grammar_sources.json",
+     "base": "../resources/grammar_sources/sources/grammar"
+    }
+   ],
+   "licence": "TurkicNLP (Apache-2.0); hand-curated from the grammars listed in grammar_sources.json (cite them)",
+   "layer": "core"
+  },
+  {
+   "id": "tuecl-parallel",
+   "group": "local",
+   "name": "UD Turkic parallel treebanks (TueCL)",
+   "kind": "local_copy",
+   "local_copy": [
+    {
+     "glob": "../parallel/data/*.conllu",
+     "base": "../parallel/data"
+    },
+    {
+     "glob": "../evaluate-components/tuecl_files/ba_*.conllu",
+     "base": "../evaluate-components/tuecl_files"
+    },
+    {
+     "glob": "../evaluate-components/tuecl_files/kk_*.conllu",
+     "base": "../evaluate-components/tuecl_files"
+    },
+    {
+     "glob": "../evaluate-components/tuecl_files/tk_*.conllu",
+     "base": "../evaluate-components/tuecl_files"
+    },
+    {
+     "glob": "../evaluate-components/tuecl_files/ug_*.conllu",
+     "base": "../evaluate-components/tuecl_files"
+    }
+   ],
+   "licence": "UD treebank licence (confirm when published)",
+   "layer": "nc"
+  },
+  {
+   "id": "generated-ud",
+   "group": "local",
+   "name": "Silver UD treebanks translated from Turkish (aze, bak, tat, tuk)",
+   "kind": "local_copy",
+   "local_copy": [
+    {
+     "glob": "../generated-ud-data/*/*.conllu",
+     "base": "../generated-ud-data"
+    },
+    {
+     "glob": "../generated-ud-data/README.md",
+     "base": "../generated-ud-data"
+    }
+   ],
+   "licence": "derived from UD Turkish treebanks (IMST, GB, FrameNet, TueCL); machine-translated and silver-annotated",
+   "layer": "nc"
+  },
+  {
+   "id": "news-corpus",
+   "group": "local",
+   "name": "TurkicNLP news-scraper corpus (snapshot)",
+   "kind": "local_copy",
+   "local_copy": [
+    {
+     "glob": "../news-scraper/data/**/*.jsonl",
+     "base": "../news-scraper/data"
+    }
+   ],
+   "licence": "copyrighted news text: release counts/frequencies only",
+   "layer": "core"
+  },
+  {
+   "id": "qazan",
+   "group": "local",
+   "name": "Turkic food KG (Qazan) pilot",
+   "kind": "local_copy",
+   "local_copy": [
+    {
+     "glob": "../turkic-food-kg/dist/qazan.nq",
+     "base": "../turkic-food-kg/dist"
+    },
+    {
+     "glob": "../turkic-food-kg/ontology/*.ttl",
+     "base": "../turkic-food-kg"
+    }
+   ],
+   "licence": "intended CC0 for project-authored data (pilot; drafted, not reviewed)",
+   "layer": "nc"
+  },
+  {
+   "id": "wikipedia",
+   "group": "wikipedia",
+   "name": "Turkic Wikipedias: articles + SQL link tables (18 wikis)",
+   "kind": "template",
+   "template": "wikimedia_dumps",
+   "url": "https://dumps.wikimedia.org/{wiki}/latest/{wiki}-latest-{file}",
+   "wikis": [
+    "trwiki",
+    "ttwiki",
+    "uzwiki",
+    "azwiki",
+    "azbwiki",
+    "kkwiki",
+    "bawiki",
+    "kaawiki",
+    "cvwiki",
+    "kywiki",
+    "crhwiki",
+    "sahwiki",
+    "tkwiki",
+    "ugwiki",
+    "krcwiki",
+    "tyvwiki",
+    "gagwiki",
+    "altwiki"
+   ],
+   "files": [
+    "pages-articles-multistream.xml.bz2",
+    "page.sql.gz",
+    "redirect.sql.gz",
+    "page_props.sql.gz",
+    "categorylinks.sql.gz",
+    "pagelinks.sql.gz",
+    "linktarget.sql.gz",
+    "imagelinks.sql.gz"
+   ],
+   "licence": "CC BY-SA 4.0",
+   "layer": "core",
+   "large": true
+  },
+  {
+   "id": "wiktionary-native",
+   "group": "wiktionary",
+   "name": "Turkic-language Wiktionaries (XML)",
+   "kind": "template",
+   "template": "wikimedia_dumps",
+   "url": "https://dumps.wikimedia.org/{wiki}/latest/{wiki}-latest-{file}",
+   "wikis": [
+    "azwiktionary",
+    "uzwiktionary",
+    "kywiktionary",
+    "ttwiktionary",
+    "tkwiktionary",
+    "ugwiktionary",
+    "kkwiktionary",
+    "kaawiktionary"
+   ],
+   "files": [
+    "pages-articles.xml.bz2"
+   ],
+   "licence": "CC BY-SA 4.0",
+   "layer": "core",
+   "optional": true
+  },
+  {
+   "id": "geonames",
+   "group": "geo",
+   "name": "GeoNames gazetteer + alternate names",
+   "kind": "url",
+   "files": [
+    {
+     "url": "https://download.geonames.org/export/dump/allCountries.zip"
+    },
+    {
+     "url": "https://download.geonames.org/export/dump/alternateNamesV2.zip"
+    },
+    {
+     "url": "https://download.geonames.org/export/dump/countryInfo.txt"
+    },
+    {
+     "url": "https://download.geonames.org/export/dump/featureCodes_en.txt"
+    },
+    {
+     "url": "https://download.geonames.org/export/dump/admin1CodesASCII.txt"
+    }
+   ],
+   "licence": "CC BY 4.0",
+   "layer": "core",
+   "large": true
+  },
+  {
+   "id": "wikidata-full",
+   "group": "wikidata",
+   "name": "Wikidata full JSON dump (fallback)",
+   "kind": "url",
+   "files": [
+    {
+     "url": "https://dumps.wikimedia.org/wikidatawiki/entities/latest-all.json.gz"
+    }
+   ],
+   "licence": "CC0 1.0",
+   "layer": "cc0",
+   "huge": true
+  },
+  {
+   "id": "wikidata-slice",
+   "group": "wikidata",
+   "name": "Turkic slice of Wikidata (labels, aliases, descriptions, sitelinks, English labels, P31/P279/P361/P527/P1566/P8814)",
+   "kind": "derived",
+   "command": "caffeinate -i python3 scripts/filter_wikidata_dump.py",
+   "licence": "CC0 1.0",
+   "layer": "cc0"
+  },
+  {
+   "id": "freedict-tur",
+   "group": "dictionary",
+   "name": "FreeDict English-Turkish (36,589 headwords) and Turkish-English, TEI",
+   "kind": "url",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/freedict/fd-dictionaries/master/eng-tur/eng-tur.tei"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/freedict/fd-dictionaries/master/eng-tur/eng-tur.tei.header"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/freedict/fd-dictionaries/master/tur-eng/tur-eng.tei"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/freedict/fd-dictionaries/master/tur-eng/COPYING"
+    }
+   ],
+   "licence": "GPL (FreeDict; see TEI header / COPYING)",
+   "layer": "gpl"
+  },
+  {
+   "id": "wilkens-old-uyghur",
+   "group": "dictionary",
+   "name": "Wilkens 2021, Handwörterbuch des Altuigurischen (Old Uyghur-German-Turkish, 929 pp.)",
+   "kind": "manual",
+   "licence": "CC BY-SA 4.0",
+   "layer": "core",
+   "instructions": "OAPEN refuses scripted downloads (HTTP 403). Open https://library.oapen.org/bitstream/20.500.12657/51341/1/Wilkens_handwoerterbuch.pdf in a browser and save it as data/raw/wilkens-old-uyghur/Wilkens_handwoerterbuch.pdf"
+  },
+  {
+   "id": "uyghur-headwords",
+   "group": "dictionary",
+   "name": "Uyghur headword lists (131,782 forms from three printed dictionaries)",
+   "kind": "github_repo",
+   "repos": [
+    "UyghurReferenceTexts/uyghur-headword-lists"
+   ],
+   "licence": "CC BY 4.0",
+   "layer": "core"
+  },
+  {
+   "id": "kazakh-dict-anmitali",
+   "group": "dictionary",
+   "name": "Kazakh-Russian-English dictionary (YAML, ~290 entries, IPA)",
+   "kind": "github_repo",
+   "repos": [
+    "AnmiTaliDev/kazakh-dictionary"
+   ],
+   "licence": "CC0 1.0",
+   "layer": "cc0"
+  },
+  {
+   "id": "eng-kk-tech",
+   "group": "dictionary",
+   "name": "English-Kazakh IT terminology",
+   "kind": "github_repo",
+   "repos": [
+    "son-of-Altay/eng-kk-tech-dictionary"
+   ],
+   "licence": "CC BY 4.0",
+   "layer": "core"
+  },
+  {
+   "id": "wordlists-gpl",
+   "group": "dictionary",
+   "name": "GPL word lists: Tatar/Bashkir lists (bashkort), Uzbek Hunspell, Uzbek word lists",
+   "kind": "github_repo",
+   "repos": [
+    "bashkort/turkic-lang-dictionaries",
+    "u2b3k/uz-hunspell",
+    "kmashrab/uzbek-wordlist",
+    "kaharjan/uzb-dict-words"
+   ],
+   "licence": "GPL-3.0 (kmashrab/uzbek-wordlist: GPL-2.0)",
+   "layer": "gpl"
+  },
+  {
+   "id": "spelling-permissive",
+   "group": "dictionary",
+   "name": "Turkmen and Turkish Hunspell dictionaries",
+   "kind": "github_repo",
+   "repos": [
+    "nazartm/turkmen-spell-check-dictionary",
+    "harunzafer/hunspell-tr"
+   ],
+   "licence": "Apache-2.0 / MIT",
+   "layer": "core"
+  },
+  {
+   "id": "unimorph-turkic",
+   "group": "dictionary",
+   "name": "UniMorph inflection tables for Turkic languages",
+   "kind": "github_repo",
+   "repos": [
+    "unimorph/tur",
+    "unimorph/aze",
+    "unimorph/kaz",
+    "unimorph/bak",
+    "unimorph/tat",
+    "unimorph/uzb",
+    "unimorph/kir",
+    "unimorph/tuk",
+    "unimorph/sah",
+    "unimorph/crh",
+    "unimorph/uig"
+   ],
+   "licence": "CC BY-SA 3.0 stated only in the kir, uig, uzb READMEs; the other repos state none (UniMorph project default is CC BY-SA)",
+   "layer": "core"
+  },
+  {
+   "id": "frequencywords",
+   "group": "dictionary",
+   "name": "FrequencyWords (OpenSubtitles 2018) for Turkish and Kazakh",
+   "kind": "url",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/tr/tr_full.txt"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/kk/kk_full.txt"
+    }
+   ],
+   "licence": "MIT (repo); counts only",
+   "layer": "core"
+  },
+  {
+   "id": "dict-eval-github",
+   "group": "dictionary",
+   "name": "Dictionary repos with NC licence, no licence, or word data from copyrighted print",
+   "kind": "github_repo",
+   "repos": [
+    "wwardaww/cagatay-translation",
+    "ulughann/tonga",
+    "uz-itlife/karakalpak-dict",
+    "IncorexLLC/Tilchi",
+    "yusdesign/kkru-dictionary",
+    "Leonidius20/Lugat",
+    "gheyret/Uyghur-ChineseDictionary",
+    "jasurshukurov/izohli_lugat",
+    "mirontoli/chuvash-dict",
+    "mirontoli/sv-cv",
+    "Agisight/tyv-rus"
+   ],
+   "licence": "mixed: CC BY-NC-SA / none / code licence only",
+   "layer": "nc"
+  },
+  {
+   "id": "uyghur-advanced-dict",
+   "group": "dictionary",
+   "name": "Advanced Uyghur explanatory dictionary data (671 MB)",
+   "kind": "github_repo",
+   "repos": [
+    "atie-m2g/uyghur_advanced_dictionary"
+   ],
+   "licence": "none stated",
+   "layer": "nc",
+   "large": true
+  },
+  {
+   "id": "peacecorps-tuk",
+   "group": "dictionary",
+   "name": "Peace Corps Turkmen-English dictionary (1996/1999), PDF",
+   "kind": "url",
+   "files": [
+    {
+     "url": "https://altaica.ru/LIBRARY/turks/turkmen_dict.pdf",
+     "verify": true
+    }
+   ],
+   "licence": "probably US public domain (verify)",
+   "layer": "nc"
+  },
+  {
+   "id": "apertium-rus-bidix",
+   "group": "russian",
+   "name": "Apertium Russian-Turkic bilingual dictionaries (kaz-rus 29.6k, tat-rus 6k, chv-rus tiny)",
+   "kind": "url",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/apertium/apertium-kaz-rus/master/apertium-kaz-rus.kaz-rus.dix"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/apertium/apertium-tat-rus/master/apertium-tat-rus.tat-rus.dix"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/apertium/apertium-chv-rus/master/apertium-chv-rus.chv-rus.dix"
+    }
+   ],
+   "licence": "GPL-3.0 (chv-rus: no licence file, Apertium incubator)",
+   "layer": "gpl"
+  },
+  {
+   "id": "apertium-rus-mono",
+   "group": "russian",
+   "name": "Apertium Russian monolingual dictionary",
+   "kind": "url",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/apertium/apertium-rus/master/apertium-rus.rus.dix"
+    }
+   ],
+   "licence": "GPL-3.0",
+   "layer": "gpl"
+  },
+  {
+   "id": "opencorpora-dict",
+   "group": "russian",
+   "name": "OpenCorpora morphological dictionary (snapshot 2024)",
+   "kind": "url",
+   "files": [
+    {
+     "url": "https://github.com/quazar-m/pymorphy3-dicts/releases/download/opencorpora-snapshot-2024/dict.opcorpora.xml.bz2"
+    },
+    {
+     "url": "https://github.com/quazar-m/pymorphy3-dicts/releases/download/opencorpora-snapshot-2024/SOURCES.md"
+    },
+    {
+     "url": "https://github.com/quazar-m/pymorphy3-dicts/releases/download/opencorpora-snapshot-2024/SHA256SUMS"
+    }
+   ],
+   "licence": "CC BY-SA 3.0",
+   "layer": "core"
+  },
+  {
+   "id": "unimorph-rus",
+   "group": "russian",
+   "name": "UniMorph Russian (473k forms)",
+   "kind": "github_repo",
+   "repos": [
+    "unimorph/rus"
+   ],
+   "licence": "none stated in the repo (UniMorph project default CC BY-SA 3.0); confirm before release",
+   "layer": "core"
+  },
+  {
+   "id": "frequencywords-ru",
+   "group": "russian",
+   "name": "FrequencyWords Russian (OpenSubtitles 2018)",
+   "kind": "url",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/ru/ru_full.txt"
+    }
+   ],
+   "licence": "MIT (repo); counts only",
+   "layer": "core"
+  },
+  {
+   "id": "wikipedia-ru",
+   "group": "russian",
+   "name": "Russian Wikipedia: titles, redirects, Wikidata IDs, langlinks, categories",
+   "kind": "template",
+   "template": "wikimedia_dumps",
+   "url": "https://dumps.wikimedia.org/{wiki}/latest/{wiki}-latest-{file}",
+   "wikis": [
+    "ruwiki"
+   ],
+   "files": [
+    "all-titles-in-ns0.gz",
+    "page.sql.gz",
+    "redirect.sql.gz",
+    "page_props.sql.gz",
+    "langlinks.sql.gz",
+    "categorylinks.sql.gz"
+   ],
+   "licence": "CC BY-SA 4.0",
+   "layer": "core",
+   "large": true
+  },
+  {
+   "id": "wiktionary-ru-xml",
+   "group": "russian",
+   "name": "Russian Wiktionary raw XML dump",
+   "kind": "template",
+   "template": "wikimedia_dumps",
+   "url": "https://dumps.wikimedia.org/{wiki}/latest/{wiki}-latest-{file}",
+   "wikis": [
+    "ruwiktionary"
+   ],
+   "files": [
+    "pages-articles.xml.bz2"
+   ],
+   "licence": "CC BY-SA 4.0",
+   "layer": "core",
+   "optional": true
+  },
+  {
+   "id": "parallel-open",
+   "group": "parallel",
+   "name": "Open Russian-Turkic parallel corpora: bak-rus (1.24M), chv-rus (~1.4M), crh-rus/eng/ukr",
+   "kind": "hf_dataset",
+   "datasets": [
+    "AigizK/bashkir-russian-parallel-corpora",
+    "alexantonov/chuvash_russian_parallel",
+    "QIRIM/crh-parallel-corpora"
+   ],
+   "licence": "CC BY 4.0 / CC0 / CC BY 4.0 (dataset cards)",
+   "layer": "core"
+  },
+  {
+   "id": "dilmash",
+   "group": "parallel",
+   "name": "Dilmash: Karakalpak-Uzbek/Russian/English, 3 x 100k pairs",
+   "kind": "hf_dataset",
+   "datasets": [
+    "tahrirchi/dilmash"
+   ],
+   "licence": "MIT (dataset card)",
+   "layer": "core"
+  },
+  {
+   "id": "kazparc",
+   "group": "parallel",
+   "name": "KazParC kaz-rus-eng-tur (372k human-translated)",
+   "kind": "hf_dataset",
+   "datasets": [
+    "issai/kazparc"
+   ],
+   "licence": "CC BY 4.0",
+   "layer": "core"
+  },
+  {
+   "id": "tatoeba",
+   "group": "parallel",
+   "name": "Tatoeba sentences + translation links (all languages)",
+   "kind": "url",
+   "files": [
+    {
+     "url": "https://downloads.tatoeba.org/exports/sentences.tar.bz2",
+     "verify": true
+    },
+    {
+     "url": "https://downloads.tatoeba.org/exports/links.tar.bz2",
+     "verify": true
+    }
+   ],
+   "licence": "CC BY 2.0 FR (part CC0)",
+   "layer": "core"
+  },
+  {
+   "id": "parallel-eval",
+   "group": "parallel",
+   "name": "Parallel data with unclear or conflicting licences (tat-rus, sah-rus, kjh-rus, Bashkir lexicon, Yudakhin, phrasebooks)",
+   "kind": "hf_dataset",
+   "datasets": [
+    "yasalma/tt-ru-mt",
+    "wmt/yakut",
+    "adeshkin/khakas-russian-parallel-corpus",
+    "BashkirNLPWorld/bashkir-lexicon",
+    "murat/structured_yudakhin_ru_ky_small",
+    "bashkorttele/trilingual-parallel-phrasebooks-bgpu"
+   ],
+   "licence": "unclear / gated / derived from copyrighted print or NC data",
+   "layer": "nc"
+  },
+  {
+   "id": "yaturk",
+   "group": "parallel",
+   "name": "YaTURK-7lang (tat, bak, kaz, kir, chv with rus/eng)",
+   "kind": "hf_dataset",
+   "datasets": [
+    "dimakarp1996/YaTURK-7lang"
+   ],
+   "licence": "not stated",
+   "layer": "nc",
+   "large": true
+  },
+  {
+   "id": "opus",
+   "group": "parallel",
+   "name": "OPUS parallel corpora and word-alignment dictionaries for all Turkic pairs (Turkic-Turkic, Turkic-English, Turkic-Russian)",
+   "kind": "opus",
+   "exclude": [
+    "ota",
+    "chg",
+    "otk",
+    "trk-pro"
+   ],
+   "pivots": [
+    "en",
+    "ru"
+   ],
+   "preprocessing": [
+    "dic",
+    "moses"
+   ],
+   "max_mb": 300,
+   "corpus_licences": {
+    "Tatoeba": [
+     "core",
+     "CC BY 2.0 FR (per OPUS corpus page; verify before release)"
+    ],
+    "wikimedia": [
+     "core",
+     "CC BY-SA 4.0 (per OPUS corpus page; verify before release)"
+    ],
+    "WikiMatrix": [
+     "core",
+     "CC BY-SA 4.0 (per OPUS corpus page; verify before release)"
+    ],
+    "Wikipedia": [
+     "core",
+     "CC BY-SA (per OPUS corpus page; verify before release)"
+    ],
+    "WikiTitles": [
+     "core",
+     "CC BY-SA (per OPUS corpus page; verify before release)"
+    ],
+    "LinguaTools-WikiTitles": [
+     "core",
+     "CC BY-SA (per OPUS corpus page; verify before release)"
+    ],
+    "GlobalVoices": [
+     "core",
+     "CC BY 3.0 (per OPUS corpus page; verify before release)"
+    ],
+    "SETIMES": [
+     "core",
+     "CC BY-SA (per OPUS corpus page; verify before release)"
+    ],
+    "Flores": [
+     "core",
+     "CC BY-SA 4.0 (per OPUS corpus page; verify before release)"
+    ],
+    "MaCoCu": [
+     "cc0",
+     "CC0 (per OPUS corpus page; verify before release)"
+    ],
+    "HPLT": [
+     "cc0",
+     "CC0 (per OPUS corpus page; verify before release)"
+    ],
+    "ParaCrawl": [
+     "cc0",
+     "CC0 (per OPUS corpus page; verify before release)"
+    ],
+    "tico-19": [
+     "cc0",
+     "CC0 (per OPUS corpus page; verify before release)"
+    ],
+    "GNOME": [
+     "gpl",
+     "GPL (software localisation) (per OPUS corpus page; verify before release)"
+    ],
+    "KDE4": [
+     "gpl",
+     "GPL (software localisation) (per OPUS corpus page; verify before release)"
+    ],
+    "Ubuntu": [
+     "gpl",
+     "GPL (software localisation) (per OPUS corpus page; verify before release)"
+    ],
+    "QED": [
+     "eval",
+     "CC BY-NC-ND (per OPUS corpus page; verify before release)"
+    ],
+    "TED2020": [
+     "eval",
+     "CC BY-NC-ND (per OPUS corpus page; verify before release)"
+    ],
+    "TED2013": [
+     "eval",
+     "CC BY-NC-ND (per OPUS corpus page; verify before release)"
+    ],
+    "NeuLab-TedTalks": [
+     "eval",
+     "CC BY-NC-ND (per OPUS corpus page; verify before release)"
+    ],
+    "OpenSubtitles": [
+     "eval",
+     "no licence (subtitle rights unclear) (per OPUS corpus page; verify before release)"
+    ],
+    "bible-uedin": [
+     "eval",
+     "Bible translations, copyright varies (per OPUS corpus page; verify before release)"
+    ],
+    "Tanzil": [
+     "eval",
+     "Tanzil terms (verbatim only) (per OPUS corpus page; verify before release)"
+    ],
+    "CCMatrix": [
+     "eval",
+     "no licence (Common Crawl derived) (per OPUS corpus page; verify before release)"
+    ],
+    "NLLB": [
+     "eval",
+     "no licence (Common Crawl derived) (per OPUS corpus page; verify before release)"
+    ],
+    "CCAligned": [
+     "eval",
+     "no licence (Common Crawl derived) (per OPUS corpus page; verify before release)"
+    ],
+    "MultiCCAligned": [
+     "eval",
+     "no licence (Common Crawl derived) (per OPUS corpus page; verify before release)"
+    ],
+    "XLEnt": [
+     "eval",
+     "CC BY-NC (per OPUS corpus page; verify before release)"
+    ],
+    "Mozilla-I10n": [
+     "eval",
+     "MPL 2.0 (per OPUS corpus page; verify before release)"
+    ],
+    "infopankki": [
+     "eval",
+     "unclear (per OPUS corpus page; verify before release)"
+    ],
+    "EUbookshop": [
+     "eval",
+     "unclear (per OPUS corpus page; verify before release)"
+    ],
+    "DGT": [
+     "eval",
+     "EU reuse notice (per OPUS corpus page; verify before release)"
+    ],
+    "tldr-pages": [
+     "core",
+     "CC BY 4.0 (per OPUS corpus page; verify before release)"
+    ],
+    "PHP": [
+     "core",
+     "CC BY 3.0 (PHP manual) (per OPUS corpus page; verify before release)"
+    ],
+    "TildeMODEL": [
+     "core",
+     "CC BY 4.0 (per OPUS corpus page; verify before release)"
+    ],
+    "MultiHPLT": [
+     "cc0",
+     "CC0 (per OPUS corpus page; verify before release)"
+    ],
+    "MultiMaCoCu": [
+     "cc0",
+     "CC0 (per OPUS corpus page; verify before release)"
+    ],
+    "ParaCrawl-Bonus": [
+     "cc0",
+     "CC0 (per OPUS corpus page; verify before release)"
+    ]
+   },
+   "licence": "per corpus (see corpus_licences); unknown corpora = eval",
+   "layer": "core"
+  },
+  {
+   "id": "ids-cldf",
+   "group": "comparative",
+   "name": "Intercontinental Dictionary Series (IDS), CLDF: ~1,300 concepts; Azerbaijani, Kumyk (6 dialects), Nogai",
+   "kind": "github_repo",
+   "repos": [
+    "lexibank/ids"
+   ],
+   "licence": "CC BY 4.0",
+   "layer": "core"
+  },
+  {
+   "id": "asjp-cldf",
+   "group": "comparative",
+   "name": "ASJP word lists, CLDF: 40 concepts, 78 Turkic varieties (incl. Chulym, Tofa, Krymchak, Dolgan, Salar, Khalaj, Siberian Tatar)",
+   "kind": "github_repo",
+   "repos": [
+    "lexibank/asjp"
+   ],
+   "licence": "CC BY 4.0",
+   "layer": "core"
+  },
+  {
+   "id": "glottolog-cldf",
+   "group": "comparative",
+   "name": "Glottolog (CLDF): language codes, classification, coordinates",
+   "kind": "github_repo",
+   "repos": [
+    "glottolog/glottolog-cldf"
+   ],
+   "licence": "CC BY 4.0",
+   "layer": "core"
+  },
+  {
+   "id": "concepticon",
+   "group": "comparative",
+   "name": "Concepticon: links the concept lists of IDS, ASJP, NorthEuraLex, Savelyev to shared concept sets",
+   "kind": "github_repo",
+   "repos": [
+    "concepticon/concepticon-data"
+   ],
+   "licence": "CC BY 4.0",
+   "layer": "core",
+   "large": true
+  },
+  {
+   "id": "ud-turkic",
+   "group": "corpus",
+   "name": "Universal Dependencies treebanks for Turkic languages (23 repositories, release branch)",
+   "kind": "github_repo",
+   "branch": "master",
+   "repos": [
+    "UniversalDependencies/UD_Turkish-IMST",
+    "UniversalDependencies/UD_Turkish-BOUN",
+    "UniversalDependencies/UD_Turkish-Kenet",
+    "UniversalDependencies/UD_Turkish-Penn",
+    "UniversalDependencies/UD_Turkish-Tourism",
+    "UniversalDependencies/UD_Turkish-Atis",
+    "UniversalDependencies/UD_Turkish-FrameNet",
+    "UniversalDependencies/UD_Turkish-GB",
+    "UniversalDependencies/UD_Turkish-PUD",
+    "UniversalDependencies/UD_Turkish-TueCL",
+    "UniversalDependencies/UD_Turkish_German-SAGT",
+    "UniversalDependencies/UD_Turkish_English-BUTR",
+    "UniversalDependencies/UD_Kazakh-KTB",
+    "UniversalDependencies/UD_Uyghur-UDT",
+    "UniversalDependencies/UD_Tatar-NMCTT",
+    "UniversalDependencies/UD_Kyrgyz-KTMU",
+    "UniversalDependencies/UD_Kyrgyz-TueCL",
+    "UniversalDependencies/UD_Azerbaijani-TueCL",
+    "UniversalDependencies/UD_Uzbek-UT",
+    "UniversalDependencies/UD_Uzbek-UzUDT",
+    "UniversalDependencies/UD_Uzbek-TueCL",
+    "UniversalDependencies/UD_Ottoman_Turkish-BOUN",
+    "UniversalDependencies/UD_Ottoman_Turkish-DUDU"
+   ],
+   "licence": "CC BY-SA 4.0 for 21 treebanks; Turkish-PUD CC BY-SA 3.0; Turkish-IMST CC BY-NC-SA 3.0 (eval only)",
+   "layer": "core"
+  },
+  {
+   "id": "starlang-wordnets",
+   "group": "wordnet",
+   "name": "Starlang Turkish wordnets beyond KeNet: 28 domain wordnets + 10 historical wordnets/dictionaries (TDK editions 1901-1998)",
+   "kind": "url",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/StarlangSoftware/TurkishWordNet/master/aile_wordnet.xml"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/StarlangSoftware/TurkishWordNet/master/akademik_wordnet.xml"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/StarlangSoftware/TurkishWordNet/master/arkeoloji_wordnet.xml"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/StarlangSoftware/TurkishWordNet/master/astroloji_wordnet.xml"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/StarlangSoftware/TurkishWordNet/master/bilim_wordnet.xml"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/StarlangSoftware/TurkishWordNet/master/bilimteknoloji_wordnet.xml"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/StarlangSoftware/TurkishWordNet/master/egitim_wordnet.xml"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/StarlangSoftware/TurkishWordNet/master/eglence_wordnet.xml"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/StarlangSoftware/TurkishWordNet/master/ekonomi_wordnet.xml"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/StarlangSoftware/TurkishWordNet/master/evtasarimi_wordnet.xml"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/StarlangSoftware/TurkishWordNet/master/gaming_wordnet.xml"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/StarlangSoftware/TurkishWordNet/master/guzellikvemoda_wordnet.xml"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/StarlangSoftware/TurkishWordNet/master/iliskiler_wordnet.xml"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/StarlangSoftware/TurkishWordNet/master/isveticaret_wordnet.xml"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/StarlangSoftware/TurkishWordNet/master/kisiselgelisim_wordnet.xml"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/StarlangSoftware/TurkishWordNet/master/lifestyle_wordnet.xml"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/StarlangSoftware/TurkishWordNet/master/pazarlama_wordnet.xml"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/StarlangSoftware/TurkishWordNet/master/politika_wordnet.xml"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/StarlangSoftware/TurkishWordNet/master/popkultur_wordnet.xml"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/StarlangSoftware/TurkishWordNet/master/psikoloji_wordnet.xml"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/StarlangSoftware/TurkishWordNet/master/saglik_wordnet.xml"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/StarlangSoftware/TurkishWordNet/master/seyahat_wordnet.xml"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/StarlangSoftware/TurkishWordNet/master/spor_wordnet.xml"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/StarlangSoftware/TurkishWordNet/master/tasarimvegelistirme_wordnet.xml"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/StarlangSoftware/TurkishWordNet/master/teknoloji_wordnet.xml"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/StarlangSoftware/TurkishWordNet/master/workoutonerileri_wordnet.xml"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/StarlangSoftware/TurkishWordNet/master/yemekicecek_wordnet.xml"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/StarlangSoftware/TurkishWordNet/master/yerelhaberler_wordnet.xml"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/StarlangSoftware/TurkishWordNet/master/turkish1901_wordnet.xml"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/StarlangSoftware/TurkishWordNet/master/turkish1901_dictionary.txt"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/StarlangSoftware/TurkishWordNet/master/turkish1944_wordnet.xml"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/StarlangSoftware/TurkishWordNet/master/turkish1944_dictionary.txt"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/StarlangSoftware/TurkishWordNet/master/turkish1955_wordnet.xml"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/StarlangSoftware/TurkishWordNet/master/turkish1955_dictionary.txt"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/StarlangSoftware/TurkishWordNet/master/turkish1959_wordnet.xml"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/StarlangSoftware/TurkishWordNet/master/turkish1959_dictionary.txt"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/StarlangSoftware/TurkishWordNet/master/turkish1966_wordnet.xml"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/StarlangSoftware/TurkishWordNet/master/turkish1966_dictionary.txt"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/StarlangSoftware/TurkishWordNet/master/turkish1969_wordnet.xml"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/StarlangSoftware/TurkishWordNet/master/turkish1969_dictionary.txt"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/StarlangSoftware/TurkishWordNet/master/turkish1974_wordnet.xml"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/StarlangSoftware/TurkishWordNet/master/turkish1974_dictionary.txt"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/StarlangSoftware/TurkishWordNet/master/turkish1983_wordnet.xml"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/StarlangSoftware/TurkishWordNet/master/turkish1983_dictionary.txt"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/StarlangSoftware/TurkishWordNet/master/turkish1988_wordnet.xml"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/StarlangSoftware/TurkishWordNet/master/turkish1988_dictionary.txt"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/StarlangSoftware/TurkishWordNet/master/turkish1998_wordnet.xml"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/StarlangSoftware/TurkishWordNet/master/turkish1998_dictionary.txt"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/StarlangSoftware/TurkishWordNet/master/LICENSE"
+    }
+   ],
+   "licence": "GPL-3.0 (repository licence)",
+   "layer": "gpl"
+  },
+  {
+   "id": "balkanet-twn",
+   "group": "wordnet",
+   "name": "BalkaNet Turkish WordNet (2001-2004), ~15k synsets with PWN 2.0 / BILI ids",
+   "kind": "url",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/ozlemcek/twn/main/wntur_06oct14.xml"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/ozlemcek/twn/main/README.md"
+    }
+   ],
+   "licence": "none stated in the repository (ask Ö. Çetinoğlu / K. Oflazer)",
+   "layer": "nc"
+  },
+  {
+   "id": "straughn-sah-en",
+   "group": "dictionary",
+   "name": "Straughn 2006 Sakha-English dictionary",
+   "kind": "manual",
+   "path": "sakha_dictionaries/straughn_sah_en",
+   "instructions": "Not downloadable by script. Put the files into data/raw/sakha_dictionaries/straughn_sah_en/ (read by converters.dictionaries.web_dicts).",
+   "licence": "© 2006 C. A. Straughn; no licence stated",
+   "layer": "nc"
+  },
+  {
+   "id": "sozluk1-tuk-en",
+   "group": "dictionary",
+   "name": "Turkmen-English / English-Turkmen dictionary (sozluk1, web + PDF)",
+   "kind": "manual",
+   "path": "turkmen-dictionaries/sozluk1",
+   "licence": "none stated",
+   "layer": "nc",
+   "instructions": "Not downloadable by script. Put the files into data/raw/turkmen-dictionaries/sozluk1/ (read by converters.dictionaries.web_dicts)."
+  },
+  {
+   "id": "ajapsozluk-tuk",
+   "group": "dictionary",
+   "name": "ajapsozluk.com: Turkmen-Russian/English/Turkish + Turkmen explanatory dictionary (crawl in progress)",
+   "kind": "manual",
+   "path": "web-dictionaries/ajapsozluk",
+   "licence": "none stated",
+   "layer": "nc",
+   "instructions": "Not downloadable by script. Put the files into data/raw/web-dictionaries/ajapsozluk/ (read by converters.dictionaries.web_dicts)."
+  },
+  {
+   "id": "eng-kaz",
+   "group": "dictionary",
+   "name": "eng-kaz.kz English-Kazakh dictionary",
+   "kind": "manual",
+   "path": "web-dictionaries/eng-kaz",
+   "licence": "none stated",
+   "layer": "nc",
+   "instructions": "Not downloadable by script. Put the files into data/raw/web-dictionaries/eng-kaz/ (read by converters.dictionaries.web_dicts)."
+  },
+  {
+   "id": "uighurdictionary",
+   "group": "dictionary",
+   "name": "uighurdictionary.com English-Uyghur (ULY Latin)",
+   "kind": "manual",
+   "path": "web-dictionaries/uighurdictionary",
+   "licence": "none stated",
+   "layer": "nc",
+   "instructions": "Not downloadable by script. Put the files into data/raw/web-dictionaries/uighurdictionary/ (read by converters.dictionaries.web_dicts)."
+  },
+  {
+   "id": "khakbooks-rus-kjh",
+   "group": "dictionary",
+   "name": "dict.khakbooks.ru Russian-Khakas dictionary",
+   "kind": "manual",
+   "path": "web-dictionaries/khakbooks",
+   "licence": "none stated",
+   "layer": "nc",
+   "instructions": "Not downloadable by script. Put the files into data/raw/web-dictionaries/khakbooks/ (read by converters.dictionaries.web_dicts)."
+  },
+  {
+   "id": "sostik-kjh",
+   "group": "dictionary",
+   "name": "sostik.info Khakas-Russian online dictionary",
+   "kind": "manual",
+   "path": "web-dictionaries/sostik",
+   "licence": "none stated",
+   "layer": "nc",
+   "instructions": "Not downloadable by script. Put the files into data/raw/web-dictionaries/sostik/ (read by converters.dictionaries.web_dicts)."
+  },
+  {
+   "id": "karaim-multidict",
+   "group": "dictionary",
+   "name": "Karaim-Russian word list (multidict)",
+   "kind": "manual",
+   "path": "web-dictionaries/karaim-multidict",
+   "licence": "none stated",
+   "layer": "nc",
+   "instructions": "Not downloadable by script. Put the files into data/raw/web-dictionaries/karaim-multidict/ (read by converters.dictionaries.web_dicts)."
+  },
+  {
+   "id": "livingdict-kum",
+   "group": "dictionary",
+   "name": "Living Dictionaries: Kumyk-English",
+   "kind": "manual",
+   "path": "web-dictionaries/livingdictionaries/kumyk",
+   "licence": "per-dictionary on livingdictionaries.app (check)",
+   "layer": "nc",
+   "instructions": "Not downloadable by script. Put the files into data/raw/web-dictionaries/livingdictionaries/kumyk/ (read by converters.dictionaries.web_dicts)."
+  },
+  {
+   "id": "gagauz-online",
+   "group": "dictionary",
+   "name": "gagauz.online Gagauz-Russian dictionary (crawl found almost nothing: needs a fix)",
+   "kind": "manual",
+   "path": "web-dictionaries/gagauz-online",
+   "licence": "none stated",
+   "layer": "nc",
+   "instructions": "Not downloadable by script. Put the files into data/raw/web-dictionaries/gagauz-online/ (read by converters.dictionaries.web_dicts)."
+  },
+  {
+   "id": "turk-tili",
+   "group": "comparative",
+   "name": "turk-tili Old Turkic (runic) dictionary with en/ru/de meanings and modern cognates",
+   "kind": "manual",
+   "path": "web-dictionaries/turk-tili",
+   "licence": "none stated",
+   "layer": "nc",
+   "instructions": "Not downloadable by script. Put the files into data/raw/web-dictionaries/turk-tili/ (read by converters.dictionaries.web_dicts)."
+  },
+  {
+   "id": "unimorph-pivots",
+   "group": "dictionary",
+   "name": "UniMorph inflection tables for the pivot languages English, German, French",
+   "kind": "url",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/unimorph/eng/master/eng",
+     "filename": "eng.tsv",
+     "size_hint_mb": 18
+    },
+    {
+     "url": "https://raw.githubusercontent.com/unimorph/deu/master/deu",
+     "filename": "deu.tsv",
+     "size_hint_mb": 19
+    },
+    {
+     "url": "https://raw.githubusercontent.com/unimorph/fra/master/fra",
+     "filename": "fra.tsv",
+     "size_hint_mb": 14
+    }
+   ],
+   "licence": "CC BY-SA 3.0 (UniMorph project default; derived from Wiktionary)",
+   "layer": "core"
+  },
+  {
+   "id": "odenet",
+   "group": "wordnet",
+   "name": "OdeNet, Offenes Deutsches WordNet (WN-LMF, ILI-linked)",
+   "kind": "url",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/hdaSprachtechnologie/odenet/master/odenet/wordnet/deWordNet.xml",
+     "size_hint_mb": 29
+    }
+   ],
+   "licence": "CC BY-SA 4.0",
+   "layer": "core"
+  },
+  {
+   "id": "wolf",
+   "group": "wordnet",
+   "name": "WOLF, Wordnet Libre du Français (OMW 1.4 tab, PWN 3.0 offsets)",
+   "kind": "url",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/omwn/omw-data/main/wns/fra/wn-data-fra.tab",
+     "size_hint_mb": 3
+    },
+    {
+     "url": "https://raw.githubusercontent.com/omwn/omw-data/main/wns/fra/LICENSE",
+     "filename": "LICENSE.html"
+    }
+   ],
+   "licence": "CeCILL-C (LGPL-like copyleft)",
+   "layer": "gpl"
+  },
+  {
+   "id": "dbnary-ru",
+   "group": "wiktionary",
+   "name": "DBnary Russian edition (OntoLex, sense-disambiguated translations)",
+   "kind": "manual",
+   "path": "dbnary",
+   "instructions": "Download ru_dbnary_ontolex.ttl.bz2 and ru_dbnary_enhancement.ttl.bz2 from https://kaiko.getalp.org/static/ontolex/latest/ into data/raw/dbnary/.",
+   "licence": "CC BY-SA (Wiktionary content)",
+   "layer": "core"
+  },
+  {
+   "id": "panlex-meanings",
+   "group": "translation",
+   "name": "PanLex meanings (Hugging Face cointegrated/panlex-meanings, PanLex dump 2024-03-01)",
+   "kind": "hf_dataset",
+   "datasets": [
+    "cointegrated/panlex-meanings"
+   ],
+   "allow": [
+    "tur/*",
+    "*/tur/*",
+    "tur.*",
+    "*/tur.*",
+    "*tur-*.parquet",
+    "*tur_*.parquet",
+    "kaz/*",
+    "*/kaz/*",
+    "kaz.*",
+    "*/kaz.*",
+    "*kaz-*.parquet",
+    "*kaz_*.parquet",
+    "kir/*",
+    "*/kir/*",
+    "kir.*",
+    "*/kir.*",
+    "*kir-*.parquet",
+    "*kir_*.parquet",
+    "tat/*",
+    "*/tat/*",
+    "tat.*",
+    "*/tat.*",
+    "*tat-*.parquet",
+    "*tat_*.parquet",
+    "bak/*",
+    "*/bak/*",
+    "bak.*",
+    "*/bak.*",
+    "*bak-*.parquet",
+    "*bak_*.parquet",
+    "chv/*",
+    "*/chv/*",
+    "chv.*",
+    "*/chv.*",
+    "*chv-*.parquet",
+    "*chv_*.parquet",
+    "sah/*",
+    "*/sah/*",
+    "sah.*",
+    "*/sah.*",
+    "*sah-*.parquet",
+    "*sah_*.parquet",
+    "azj/*",
+    "*/azj/*",
+    "azj.*",
+    "*/azj.*",
+    "*azj-*.parquet",
+    "*azj_*.parquet",
+    "azb/*",
+    "*/azb/*",
+    "azb.*",
+    "*/azb.*",
+    "*azb-*.parquet",
+    "*azb_*.parquet",
+    "uzn/*",
+    "*/uzn/*",
+    "uzn.*",
+    "*/uzn.*",
+    "*uzn-*.parquet",
+    "*uzn_*.parquet",
+    "tuk/*",
+    "*/tuk/*",
+    "tuk.*",
+    "*/tuk.*",
+    "*tuk-*.parquet",
+    "*tuk_*.parquet",
+    "uig/*",
+    "*/uig/*",
+    "uig.*",
+    "*/uig.*",
+    "*uig-*.parquet",
+    "*uig_*.parquet",
+    "kaa/*",
+    "*/kaa/*",
+    "kaa.*",
+    "*/kaa.*",
+    "*kaa-*.parquet",
+    "*kaa_*.parquet",
+    "crh/*",
+    "*/crh/*",
+    "crh.*",
+    "*/crh.*",
+    "*crh-*.parquet",
+    "*crh_*.parquet",
+    "kum/*",
+    "*/kum/*",
+    "kum.*",
+    "*/kum.*",
+    "*kum-*.parquet",
+    "*kum_*.parquet",
+    "krc/*",
+    "*/krc/*",
+    "krc.*",
+    "*/krc.*",
+    "*krc-*.parquet",
+    "*krc_*.parquet",
+    "nog/*",
+    "*/nog/*",
+    "nog.*",
+    "*/nog.*",
+    "*nog-*.parquet",
+    "*nog_*.parquet",
+    "tyv/*",
+    "*/tyv/*",
+    "tyv.*",
+    "*/tyv.*",
+    "*tyv-*.parquet",
+    "*tyv_*.parquet",
+    "kjh/*",
+    "*/kjh/*",
+    "kjh.*",
+    "*/kjh.*",
+    "*kjh-*.parquet",
+    "*kjh_*.parquet",
+    "alt/*",
+    "*/alt/*",
+    "alt.*",
+    "*/alt.*",
+    "*alt-*.parquet",
+    "*alt_*.parquet",
+    "gag/*",
+    "*/gag/*",
+    "gag.*",
+    "*/gag.*",
+    "*gag-*.parquet",
+    "*gag_*.parquet",
+    "cjs/*",
+    "*/cjs/*",
+    "cjs.*",
+    "*/cjs.*",
+    "*cjs-*.parquet",
+    "*cjs_*.parquet",
+    "dlg/*",
+    "*/dlg/*",
+    "dlg.*",
+    "*/dlg.*",
+    "*dlg-*.parquet",
+    "*dlg_*.parquet",
+    "kdr/*",
+    "*/kdr/*",
+    "kdr.*",
+    "*/kdr.*",
+    "*kdr-*.parquet",
+    "*kdr_*.parquet",
+    "slr/*",
+    "*/slr/*",
+    "slr.*",
+    "*/slr.*",
+    "*slr-*.parquet",
+    "*slr_*.parquet",
+    "ota/*",
+    "*/ota/*",
+    "ota.*",
+    "*/ota.*",
+    "*ota-*.parquet",
+    "*ota_*.parquet",
+    "chg/*",
+    "*/chg/*",
+    "chg.*",
+    "*/chg.*",
+    "*chg-*.parquet",
+    "*chg_*.parquet",
+    "otk/*",
+    "*/otk/*",
+    "otk.*",
+    "*/otk.*",
+    "*otk-*.parquet",
+    "*otk_*.parquet",
+    "klj/*",
+    "*/klj/*",
+    "klj.*",
+    "*/klj.*",
+    "*klj-*.parquet",
+    "*klj_*.parquet",
+    "atv/*",
+    "*/atv/*",
+    "atv.*",
+    "*/atv.*",
+    "*atv-*.parquet",
+    "*atv_*.parquet",
+    "eng/*",
+    "*/eng/*",
+    "eng.*",
+    "*/eng.*",
+    "*eng-*.parquet",
+    "*eng_*.parquet",
+    "rus/*",
+    "*/rus/*",
+    "rus.*",
+    "*/rus.*",
+    "*rus-*.parquet",
+    "*rus_*.parquet",
+    "deu/*",
+    "*/deu/*",
+    "deu.*",
+    "*/deu.*",
+    "*deu-*.parquet",
+    "*deu_*.parquet",
+    "fra/*",
+    "*/fra/*",
+    "fra.*",
+    "*/fra.*",
+    "*fra-*.parquet",
+    "*fra_*.parquet"
+   ],
+   "licence": "CC0 1.0 per the dataset card (PanLex 2024-03-01 dump); panlex.org/license now states CC BY-NC-SA 4.0",
+   "layer": "nc"
+  },
+  {
+   "id": "turkmen-dictionaries",
+   "group": "dictionary",
+   "name": "Turkmen-English dictionary sozluk1 (parsed PDF: articles.jsonl, by_direction TSVs, finder.jsonl)",
+   "kind": "manual",
+   "instructions": "Put the parsed dictionary into data/raw/turkmen-dictionaries/sozluk1/ (read by converters.dictionaries.web_dicts).",
+   "licence": "none stated (printed dictionary)",
+   "layer": "nc"
+  },
+  {
+   "id": "fineweb2",
+   "group": "corpus",
+   "name": "FineWeb-2 web text, Turkic subsets without (or beside) HPLT 3.0 (word counts only)",
+   "kind": "hf_dataset",
+   "datasets": [
+    "HuggingFaceFW/fineweb-2"
+   ],
+   "tree_paths": [
+    "data/chv_Cyrl",
+    "data/sah_Cyrl",
+    "data/tyv_Cyrl",
+    "data/kaa_Cyrl",
+    "data/kaa_Latn",
+    "data/krc_Cyrl",
+    "data/kum_Cyrl",
+    "data/gag_Latn",
+    "data/gag_Cyrl",
+    "data/nog_Cyrl",
+    "data/alt_Cyrl",
+    "data/kjh_Cyrl",
+    "data/cjs_Cyrl",
+    "data/ota_Arab",
+    "data/uzn_Cyrl",
+    "data/uig_Cyrl",
+    "data/uig_Latn",
+    "data/tat_Latn",
+    "data/azj_Cyrl",
+    "data/crh_Cyrl",
+    "data/tuk_Latn"
+   ],
+   "allow": [
+    "data/*"
+   ],
+   "licence": "ODC-By 1.0 (+ Common Crawl terms); only word-form counts are derived",
+   "layer": "core",
+   "deny": [
+    "*_removed*"
+   ]
+  },
+  {
+   "id": "hplt",
+   "group": "corpus",
+   "name": "HPLT 3.0 monolingual web text (Turkic subsets; word counts only)",
+   "kind": "url_list",
+   "lists": [
+    "https://data.hplt-project.org/three/sorted/{lang}.map"
+   ],
+   "langs": [
+    "tur_Latn",
+    "azj_Latn",
+    "azb_Arab",
+    "kaz_Cyrl",
+    "uzn_Latn",
+    "tat_Cyrl",
+    "kir_Cyrl",
+    "uig_Arab",
+    "bak_Cyrl",
+    "crh_Latn",
+    "tuk_Latn"
+   ],
+   "strip_prefix": "/three/sorted/",
+   "max_files": 0,
+   "licence": "CC0 for the HPLT packaging; the texts belong to their authors (only word-form counts are derived)",
+   "layer": "core",
+   "max_mb_per_list": 4000
+  },
+  {
+   "id": "leipzig",
+   "group": "corpus",
+   "name": "Leipzig Corpora Collection: tat, bak, chv, sah (+ tuk) corpora with word-frequency tables",
+   "kind": "manual",
+   "instructions": "scripts/count_corpora.sh leipzig downloads and counts these corpora.",
+   "licence": "CC BY 4.0 (Leipzig download terms; verify per corpus); only word counts are derived",
+   "layer": "core",
+   "corpora": [
+    "tat_web_2018",
+    "tat_community_2017",
+    "bak_community_2017",
+    "bak_wikipedia_2021",
+    "chv_community_2017",
+    "sah_wikipedia_2021"
+   ]
+  },
+  {
+   "id": "uzb-lemma-pos",
+   "group": "dictionary",
+   "name": "uzbek-lemma-pos-lexicon: 62,381 lemmas with POS, Latin + Cyrillic",
+   "kind": "github_repo",
+   "licence": "CC BY 4.0 (data), MIT (code)",
+   "layer": "core",
+   "repos": [
+    "ddasturbek/uzbek-lemma-pos-lexicon"
+   ]
+  },
+  {
+   "id": "kaz-cefr",
+   "group": "dictionary",
+   "name": "Kazakh CEFR lexicon: 4,561 lemmas with POS, CEFR level, frequency",
+   "kind": "hf_dataset",
+   "licence": "CC BY 4.0",
+   "layer": "core",
+   "datasets": [
+    "Gulnur7/kazakh-lexical-complexity-classes"
+   ]
+  },
+  {
+   "id": "parhf-tyv-ru",
+   "group": "parallel",
+   "name": "Tuvan-Russian 296k pairs incl. dictionary entries (Agisight/tyv-rus-200k)",
+   "kind": "hf_dataset",
+   "datasets": [
+    "Agisight/tyv-rus-200k"
+   ],
+   "licence": "CC BY 4.0",
+   "layer": "core"
+  },
+  {
+   "id": "parhf-sah-ru",
+   "group": "parallel",
+   "name": "Sakha-Russian parallel 121,376 pairs (ailabykt/sakha-russian-parallel)",
+   "kind": "hf_dataset",
+   "datasets": [
+    "ailabykt/sakha-russian-parallel"
+   ],
+   "licence": "CC BY 4.0",
+   "layer": "core"
+  },
+  {
+   "id": "parhf-kaa-en",
+   "group": "parallel",
+   "name": "English-Karakalpak 50,667 pairs (bekan/english_karakalpak_parallel_corpus_v10)",
+   "kind": "hf_dataset",
+   "datasets": [
+    "bekan/english_karakalpak_parallel_corpus_v10"
+   ],
+   "licence": "MIT (single uploader, quality unverified)",
+   "layer": "core"
+  },
+  {
+   "id": "parhf-tat-en",
+   "group": "parallel",
+   "name": "Tatar-English ~7.8k pairs (yasalma/tt-en-language-corpus)",
+   "kind": "hf_dataset",
+   "datasets": [
+    "yasalma/tt-en-language-corpus"
+   ],
+   "licence": "MIT",
+   "layer": "core"
+  },
+  {
+   "id": "monohf-sah-ailabykt",
+   "group": "corpus",
+   "name": "Sakha monolingual corpus (ailabykt/sakha-corpus-mono)",
+   "kind": "hf_dataset",
+   "datasets": [
+    "ailabykt/sakha-corpus-mono"
+   ],
+   "licence": "CC BY 4.0; counts only",
+   "layer": "core"
+  },
+  {
+   "id": "monohf-kaa-kknews",
+   "group": "corpus",
+   "name": "Karakalpak news, Cyrillic (kaa-ml/kknews-dataset)",
+   "kind": "hf_dataset",
+   "datasets": [
+    "kaa-ml/kknews-dataset"
+   ],
+   "licence": "CC BY 4.0; counts only",
+   "layer": "core"
+  },
+  {
+   "id": "monohf-kaa-bekan",
+   "group": "corpus",
+   "name": "Karakalpak monolingual, Latin (bekan/karakalpak_corpus_v2_m)",
+   "kind": "hf_dataset",
+   "datasets": [
+    "bekan/karakalpak_corpus_v2_m"
+   ],
+   "licence": "not stated; counts only",
+   "layer": "nc"
+  }
+ ]
+}

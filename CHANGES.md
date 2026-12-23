@@ -10,7 +10,7 @@ The same sources and the same method again. A scan of all entries for wrong char
 | entries in all languages | 3,740,127 | 3,731,153 |
 | forms (all languages) | 13,459,933 | 13,452,803 |
 | inferred Turkic–Turkic translations | 472,649 | 465,174 |
-| triples | 234,578,621 | 234,073,420 |
+| triples | 234,578,621 | 234,187,658 |
 
 - **Words of other languages in Kazakh (3,151 removed).** Kazakh Wiktionary also describes foreign words, such as *Alabamo* or *Ярославская область*. They had been filed as Kazakh.
 - **English in Kazakh (2,303 removed).** Cross-references and labels of an English–Kazakh dictionary, such as *= fridge* or *pp of shear*.
@@ -22,6 +22,7 @@ The same sources and the same method again. A scan of all entries for wrong char
 - **Empty places of inflection templates (6,324 forms removed),** such as `{{{15}}}`.
 - **Uyghur WordNet (45,017 meanings removed).** It was built automatically. The 2,012 words that it gives more than ten concepts lost these meanings, and 4,164 inferred translations that had rested on them are no longer accepted.
 - **Confidence of inferred senses:** 0.65, 0.75 and 0.72 for tiers A, B and W (before: 0.61, 0.74 and 0.73). The old values had been measured with links of an inference round that was rolled back.
+- **Names without a Wikidata item (114,239).** They all hung on one empty entity. Each now has an entity of its own.
 
 Identifiers of removed, joined and repaired entries no longer exist. All other identifiers are the same.
 
