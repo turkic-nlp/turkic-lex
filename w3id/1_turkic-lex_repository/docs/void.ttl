@@ -1,0 +1,66 @@
+@prefix void: <http://rdfs.org/ns/void#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix tlx:  <https://w3id.org/turkiclex/> .
+
+tlx:dataset a void:Dataset , dcat:Dataset ;
+    dct:title "TurkicLex: an open lexical knowledge graph of the Turkic languages"@en ;
+    dct:description "Lexical entries, forms, senses, concepts, translations, cognate sets and named entities for 33 Turkic language varieties, with English, Russian, German and French as pivot languages. Modelled with OntoLex-Lemon; linked to the Global WordNet ILI, Wikidata, GeoNames and Concepticon."@en ;
+    dct:issued "2026-12-23"^^xsd:date ;
+    dct:creator "Sherzod Hakimov" ;
+    foaf:homepage <https://github.com/turkic-nlp/turkic-lex> ;
+    dcat:landingPage <https://doi.org/10.5281/zenodo.25563645> ;
+    void:uriSpace "https://w3id.org/turkiclex/" ;
+    void:vocabulary <http://www.w3.org/ns/lemon/ontolex#> , <http://www.w3.org/ns/lemon/lime#> ,
+        <http://www.w3.org/ns/lemon/vartrans#> , <http://www.lexinfo.net/ontology/3.0/lexinfo#> ,
+        <http://www.w3.org/2004/02/skos/core#> , <https://globalwordnet.github.io/schemas/wn#> ,
+        <https://w3id.org/turkiclex/ns#> ;
+    void:triples 234187658 ;
+    void:subset tlx:graph\/open , tlx:graph\/entities , tlx:graph\/gpl , tlx:graph\/nc ,
+        tlx:linkset\/ili , tlx:linkset\/wikidata , tlx:linkset\/geonames , tlx:linkset\/concepticon .
+
+tlx:graph\/open a void:Dataset ;
+    dct:title "TurkicLex open lexicon"@en ;
+    dct:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
+    void:triples 119675686 .
+
+tlx:graph\/entities a void:Dataset ;
+    dct:title "TurkicLex named entities (names and descriptions)"@en ;
+    dct:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
+    void:triples 54888381 .
+
+tlx:graph\/gpl a void:Dataset ;
+    dct:title "TurkicLex GPL add-on"@en ;
+    dct:license <https://www.gnu.org/licenses/gpl-3.0.html> ;
+    void:triples 12687052 .
+
+tlx:graph\/nc a void:Dataset ;
+    dct:title "TurkicLex non-commercial add-on"@en ;
+    dct:license <https://creativecommons.org/licenses/by-nc-sa/4.0/> ;
+    void:triples 41144953 .
+
+tlx:linkset\/ili a void:Linkset ;
+    void:subjectsTarget tlx:dataset ; void:objectsTarget <http://ili.globalwordnet.org/> ;
+    void:linkPredicate <http://www.w3.org/2004/02/skos/core#exactMatch> ;
+    dct:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
+    void:triples 117659 .
+
+tlx:linkset\/wikidata a void:Linkset ;
+    void:subjectsTarget tlx:dataset ; void:objectsTarget <http://www.wikidata.org/> ;
+    void:linkPredicate <http://www.w3.org/2004/02/skos/core#exactMatch> ;
+    dct:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
+    void:triples 5571206 .
+
+tlx:linkset\/geonames a void:Linkset ;
+    void:subjectsTarget tlx:dataset ; void:objectsTarget <https://www.geonames.org/> ;
+    void:linkPredicate <http://www.w3.org/2004/02/skos/core#exactMatch> ;
+    dct:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
+    void:triples 101821 .
+
+tlx:linkset\/concepticon a void:Linkset ;
+    void:subjectsTarget tlx:dataset ; void:objectsTarget <https://concepticon.clld.org/> ;
+    void:linkPredicate <http://www.w3.org/2004/02/skos/core#closeMatch> ;
+    dct:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
+    void:triples 900 .

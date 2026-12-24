@@ -1,0 +1,80 @@
+@prefix tlx:      <https://w3id.org/turkiclex/ns#> .
+@prefix owl:      <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:     <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:      <http://purl.org/dc/terms/> .
+@prefix ontolex:  <http://www.w3.org/ns/lemon/ontolex#> .
+@prefix vann:     <http://purl.org/vocab/vann/> .
+@prefix vartrans: <http://www.w3.org/ns/lemon/vartrans#> .
+
+# The TurkicLex vocabulary: only what OntoLex-Lemon, LexInfo, SKOS and the Global WordNet schema do not provide.
+
+<https://w3id.org/turkiclex/ns#> a owl:Ontology ;
+    rdfs:label "TurkicLex vocabulary"@en ;
+    dct:description "Terms used by the TurkicLex knowledge graph of the Turkic languages beside OntoLex-Lemon, LexInfo, SKOS and the Global WordNet schema."@en ;
+    dct:creator "Sherzod Hakimov" ;
+    dct:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
+    vann:preferredNamespacePrefix "tlx" ;
+    vann:preferredNamespaceUri "https://w3id.org/turkiclex/ns#" ;
+    owl:versionInfo "2026-12-24" .
+
+# ---------------------------------------------------------------- classes
+tlx:NamedEntity a owl:Class ;
+    rdfs:label "named entity"@en ;
+    rdfs:comment "A person, place, organisation or other item named in Turkic languages; linked to its Wikidata item with skos:exactMatch."@en .
+
+tlx:CognateSet a owl:Class ;
+    rdfs:subClassOf skos:Collection ;
+    rdfs:label "cognate set"@en ;
+    rdfs:comment "Words of different (Turkic) languages that go back to the same form."@en .
+
+# ---------------------------------------------------------------- link category
+tlx:translation a skos:Concept ;
+    rdfs:label "translation"@en ;
+    rdfs:comment "vartrans:category of a lexical relation between two lexical entries that translate each other. The same pair is also stated directly with vartrans:translatableAs."@en .
+
+# ---------------------------------------------------------------- entries and forms
+tlx:upos a owl:DatatypeProperty ; rdfs:domain ontolex:LexicalEntry ; rdfs:range xsd:string ;
+    rdfs:label "Universal Dependencies part of speech"@en .
+tlx:supportCount a owl:DatatypeProperty ; rdfs:range xsd:integer ;
+    rdfs:label "support count"@en ;
+    rdfs:comment "Number of independent input resources that give this entry, sense or link."@en .
+tlx:qualityTier a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "quality tier"@en ; rdfs:comment "gold, silver or bronze."@en .
+tlx:corpusFrequency a owl:DatatypeProperty ; rdfs:domain ontolex:LexicalEntry ; rdfs:range xsd:integer ;
+    rdfs:label "corpus frequency"@en ;
+    rdfs:comment "Occurrences of the entry's forms in the open web, Wikipedia and news corpora used for TurkicLex (word counts only)."@en .
+tlx:formKind a owl:DatatypeProperty ; rdfs:domain ontolex:Form ; rdfs:range xsd:string ;
+    rdfs:label "form kind"@en ; rdfs:comment "inflected, variant, corpus, romanization, alternative, form_of ..."@en .
+tlx:morphTags a owl:DatatypeProperty ; rdfs:domain ontolex:Form ; rdfs:range xsd:string ;
+    rdfs:label "morphological tags"@en ; rdfs:comment "Feature tags of an inflected form, UniMorph (N;GEN;SG) or Wiktionary style."@en .
+tlx:wn30Offset a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "WordNet 3.0 offset"@en ; rdfs:comment "Princeton WordNet 3.0 synset offset, e.g. 14845743-n."@en .
+
+# ---------------------------------------------------------------- links
+tlx:linkStatus a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "link status"@en ;
+    rdfs:comment "attested: given by at least one input resource; inferred: derived by TurkicLex from other links (pivot translations, shared concepts, spelling and learned sound correspondences)."@en .
+tlx:confidence a owl:DatatypeProperty ; rdfs:range xsd:decimal ;
+    rdfs:label "confidence"@en ;
+    rdfs:comment "Share (0-1) of the links with the same kind of evidence that BabelNet 5.3 confirms. It measures agreement and is not a probability for a single link."@en .
+tlx:evidence a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "evidence"@en ; rdfs:comment "Kind of evidence for an attested link: lexicon (dictionaries, Wiktionary, wordnets), corpus (parallel text and word alignment) or cognate."@en .
+tlx:relationType a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "relation type"@en ; rdfs:comment "For translations that are not plain equivalents (broader, narrower, related ...)."@en .
+tlx:inferredBy a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "inferred by"@en ; rdfs:comment "Rule that accepted an inferred translation: spelling, concept, spelling+concept or cognate."@en .
+tlx:pivotLanguages a owl:DatatypeProperty ; rdfs:range xsd:integer ;
+    rdfs:label "pivot languages"@en ; rdfs:comment "Number of third languages through which an inferred translation was found."@en .
+tlx:spellingSimilarity a owl:DatatypeProperty ; rdfs:range xsd:decimal ;
+    rdfs:label "spelling similarity"@en ; rdfs:comment "1 - normalised edit distance of the two words in the Common Turkic Alphabet."@en .
+tlx:cognateSimilarity a owl:DatatypeProperty ; rdfs:range xsd:decimal ;
+    rdfs:label "cognate similarity"@en ; rdfs:comment "Similarity under sound correspondences learned for the language pair."@en .
+
+# ---------------------------------------------------------------- cognate sets
+tlx:member a owl:ObjectProperty ; rdfs:subPropertyOf skos:member ; rdfs:domain tlx:CognateSet ; rdfs:range ontolex:LexicalEntry ;
+    rdfs:label "member"@en .
+tlx:memberForm a owl:DatatypeProperty ; rdfs:domain tlx:CognateSet ;
+    rdfs:label "member form"@en ; rdfs:comment "A member written as a form (with its language tag) where it is not a TurkicLex entry, e.g. a reconstructed Proto-Turkic form."@en .

@@ -378,10 +378,10 @@ The figure below follows one word, Turkmen *suw* 'water':
 ![Turkmen suw 'water' in TurkicLex](figures/example-su-water.svg)
 
 
-- **The lexeme:** 23 supporting sources and 113 forms.
+- **The lexeme:** 23 supporting sources and 115 forms.
 - **Its concept:** WordNet 14845743-n, ILI i115069, Wikidata Q283.
 - **Its translations:** 24 Turkic languages, plus English, Russian, German and French.
-- **An accepted inferred link:** to the Crimean Tatar Cyrillic spelling *сув*.
+- **Inference:** no new link is accepted, because the sources already link *suw* to its translations.
 - **A rejected candidate:** Tatar *дәрья* 'river'. It is reached through eight ambiguous pivots but shares no concept with *suw*.
 
 ## 8. Release

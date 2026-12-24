@@ -1,0 +1,360 @@
+{
+  "@context": {
+    "brick": "https://brickschema.org/schema/Brick#",
+    "csvw": "http://www.w3.org/ns/csvw#",
+    "dc": "http://purl.org/dc/elements/1.1/",
+    "dcam": "http://purl.org/dc/dcam/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dcmitype": "http://purl.org/dc/dcmitype/",
+    "dct": "http://purl.org/dc/terms/",
+    "doap": "http://usefulinc.com/ns/doap#",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "geo": "http://www.opengis.net/ont/geosparql#",
+    "odrl": "http://www.w3.org/ns/odrl/2/",
+    "ontolex": "http://www.w3.org/ns/lemon/ontolex#",
+    "org": "http://www.w3.org/ns/org#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "prof": "http://www.w3.org/ns/dx/prof/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "qb": "http://purl.org/linked-data/cube#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "schema": "https://schema.org/",
+    "sh": "http://www.w3.org/ns/shacl#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "sosa": "http://www.w3.org/ns/sosa/",
+    "ssn": "http://www.w3.org/ns/ssn/",
+    "time": "http://www.w3.org/2006/time#",
+    "tlx": "https://w3id.org/turkiclex/ns#",
+    "vann": "http://purl.org/vocab/vann/",
+    "vartrans": "http://www.w3.org/ns/lemon/vartrans#",
+    "void": "http://rdfs.org/ns/void#",
+    "wgs": "https://www.w3.org/2003/01/geo/wgs84_pos#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "@id": "tlx:",
+      "@type": "owl:Ontology",
+      "dct:creator": "Sherzod Hakimov",
+      "dct:description": {
+        "@language": "en",
+        "@value": "Terms used by the TurkicLex knowledge graph of the Turkic languages beside OntoLex-Lemon, LexInfo, SKOS and the Global WordNet schema."
+      },
+      "dct:license": {
+        "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "owl:versionInfo": "2026-12-24",
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "TurkicLex vocabulary"
+      },
+      "vann:preferredNamespacePrefix": "tlx",
+      "vann:preferredNamespaceUri": "https://w3id.org/turkiclex/ns#"
+    },
+    {
+      "@id": "tlx:evidence",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "Kind of evidence for an attested link: lexicon (dictionaries, Wiktionary, wordnets), corpus (parallel text and word alignment) or cognate."
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "evidence"
+      },
+      "rdfs:range": {
+        "@id": "xsd:string"
+      }
+    },
+    {
+      "@id": "tlx:translation",
+      "@type": "skos:Concept",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "vartrans:category of a lexical relation between two lexical entries that translate each other. The same pair is also stated directly with vartrans:translatableAs."
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "translation"
+      }
+    },
+    {
+      "@id": "tlx:corpusFrequency",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "Occurrences of the entry's forms in the open web, Wikipedia and news corpora used for TurkicLex (word counts only)."
+      },
+      "rdfs:domain": {
+        "@id": "ontolex:LexicalEntry"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "corpus frequency"
+      },
+      "rdfs:range": {
+        "@id": "xsd:integer"
+      }
+    },
+    {
+      "@id": "tlx:inferredBy",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "Rule that accepted an inferred translation: spelling, concept, spelling+concept or cognate."
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "inferred by"
+      },
+      "rdfs:range": {
+        "@id": "xsd:string"
+      }
+    },
+    {
+      "@id": "tlx:cognateSimilarity",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "Similarity under sound correspondences learned for the language pair."
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "cognate similarity"
+      },
+      "rdfs:range": {
+        "@id": "xsd:decimal"
+      }
+    },
+    {
+      "@id": "tlx:member",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "tlx:CognateSet"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "member"
+      },
+      "rdfs:range": {
+        "@id": "ontolex:LexicalEntry"
+      },
+      "rdfs:subPropertyOf": {
+        "@id": "skos:member"
+      }
+    },
+    {
+      "@id": "tlx:qualityTier",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "gold, silver or bronze."
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "quality tier"
+      },
+      "rdfs:range": {
+        "@id": "xsd:string"
+      }
+    },
+    {
+      "@id": "tlx:morphTags",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "Feature tags of an inflected form, UniMorph (N;GEN;SG) or Wiktionary style."
+      },
+      "rdfs:domain": {
+        "@id": "ontolex:Form"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "morphological tags"
+      },
+      "rdfs:range": {
+        "@id": "xsd:string"
+      }
+    },
+    {
+      "@id": "tlx:confidence",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "Share (0-1) of the links with the same kind of evidence that BabelNet 5.3 confirms. It measures agreement and is not a probability for a single link."
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "confidence"
+      },
+      "rdfs:range": {
+        "@id": "xsd:decimal"
+      }
+    },
+    {
+      "@id": "tlx:linkStatus",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "attested: given by at least one input resource; inferred: derived by TurkicLex from other links (pivot translations, shared concepts, spelling and learned sound correspondences)."
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "link status"
+      },
+      "rdfs:range": {
+        "@id": "xsd:string"
+      }
+    },
+    {
+      "@id": "tlx:CognateSet",
+      "@type": "owl:Class",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "Words of different (Turkic) languages that go back to the same form."
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "cognate set"
+      },
+      "rdfs:subClassOf": {
+        "@id": "skos:Collection"
+      }
+    },
+    {
+      "@id": "tlx:pivotLanguages",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "Number of third languages through which an inferred translation was found."
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "pivot languages"
+      },
+      "rdfs:range": {
+        "@id": "xsd:integer"
+      }
+    },
+    {
+      "@id": "tlx:NamedEntity",
+      "@type": "owl:Class",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "A person, place, organisation or other item named in Turkic languages; linked to its Wikidata item with skos:exactMatch."
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "named entity"
+      }
+    },
+    {
+      "@id": "tlx:wn30Offset",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "Princeton WordNet 3.0 synset offset, e.g. 14845743-n."
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "WordNet 3.0 offset"
+      },
+      "rdfs:range": {
+        "@id": "xsd:string"
+      }
+    },
+    {
+      "@id": "tlx:formKind",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "inflected, variant, corpus, romanization, alternative, form_of ..."
+      },
+      "rdfs:domain": {
+        "@id": "ontolex:Form"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "form kind"
+      },
+      "rdfs:range": {
+        "@id": "xsd:string"
+      }
+    },
+    {
+      "@id": "tlx:memberForm",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "A member written as a form (with its language tag) where it is not a TurkicLex entry, e.g. a reconstructed Proto-Turkic form."
+      },
+      "rdfs:domain": {
+        "@id": "tlx:CognateSet"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "member form"
+      }
+    },
+    {
+      "@id": "tlx:spellingSimilarity",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "1 - normalised edit distance of the two words in the Common Turkic Alphabet."
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "spelling similarity"
+      },
+      "rdfs:range": {
+        "@id": "xsd:decimal"
+      }
+    },
+    {
+      "@id": "tlx:upos",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:domain": {
+        "@id": "ontolex:LexicalEntry"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "Universal Dependencies part of speech"
+      },
+      "rdfs:range": {
+        "@id": "xsd:string"
+      }
+    },
+    {
+      "@id": "tlx:supportCount",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "Number of independent input resources that give this entry, sense or link."
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "support count"
+      },
+      "rdfs:range": {
+        "@id": "xsd:integer"
+      }
+    },
+    {
+      "@id": "tlx:relationType",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "For translations that are not plain equivalents (broader, narrower, related ...)."
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "relation type"
+      },
+      "rdfs:range": {
+        "@id": "xsd:string"
+      }
+    }
+  ]
+}

@@ -22,12 +22,12 @@
   </defs>
   <rect width="1400" height="1080" fill="#fff"/>
   <text x="30" y="42" class="big">TurkicLex through one word: Turkmen suw ‘water’</text>
-  <text x="30" y="68" class="sub">Real values from the 21 Dec 2026 build. Each line on the right is a translation of suw; the number is how many independent sources give that pair.</text>
+  <text x="30" y="68" class="sub">Values from the release of 23 December 2026. Each line on the right is a translation of suw; the number is how many independent sources give that pair.</text>
 
   <!-- ================= left: the Turkmen entry ================= -->
   <rect x="30" y="96" width="400" height="236" rx="8" class="card"/>
   <text x="44" y="120" class="h">Forms</text>
-  <text x="96" y="120" class="s">113 listed (dictionaries, inflection tables, corpora)</text>
+  <text x="96" y="120" class="s">115 listed (dictionaries, inflection tables, corpora)</text>
   <text x="44" y="148" class="colh">case</text><text x="150" y="148" class="colh">singular</text><text x="290" y="148" class="colh">plural</text>
   <line x1="44" y1="155" x2="416" y2="155" stroke="#c9d6e6"/>
   <g class="t">
@@ -47,7 +47,7 @@
   <text x="44" y="444" class="t">supported by 23 independent</text>
   <text x="44" y="464" class="t">sources (dictionaries, wordnets,</text>
   <text x="44" y="484" class="t">word lists, corpora)</text>
-  <text x="44" y="512" class="t">corpus frequency 148,342 (all forms)</text>
+  <text x="44" y="512" class="t">corpus frequency 149,586 (all forms)</text>
   <text x="44" y="540" class="t">licence layer CC0</text>
   <text x="168" y="540" class="s">(least restrictive source)</text>
 
@@ -107,6 +107,7 @@
 
   <rect x="460" y="352" width="240" height="76" rx="8" class="card"/>
   <text x="472" y="372" class="s">French</text>
+  <circle cx="680" cy="366" r="6" fill="#2e8b57"/>
   <text x="472" y="398" class="w" font-weight="bold">eau</text>
   <text x="520" y="398" class="s">2 sources</text>
   <text x="472" y="418" class="s"></text>
@@ -127,18 +128,18 @@
   <text x="472" y="732" class="s" font-style="italic">colorless odorless tasteless</text>
   <text x="472" y="750" class="s" font-style="italic">liquid …</text>
   <text x="472" y="776" class="s">also defined in German, Turkish;</text>
-  <text x="472" y="796" class="s">a sense of 24 of the 28 words (●)</text>
+  <text x="472" y="796" class="s">a sense of 25 of the 28 words (●)</text>
 
   <rect x="460" y="826" width="240" height="220" rx="8" fill="#fdf1e4" stroke="#b5651d" stroke-width="1.6"/>
   <text x="472" y="850" class="h">Inference for suw</text>
-  <text x="472" y="874" class="t">241 candidate pairs scored</text>
-  <text x="472" y="898" class="t">accepted: Crimean Tatar</text>
-  <text x="472" y="918" class="t">Cyrillic сув (same CTS suv)</text>
-  <text x="472" y="946" class="t">not accepted: Tatar дәрья</text>
+  <text x="472" y="874" class="t">237 candidate pairs scored</text>
+  <text x="472" y="898" class="t">no new link accepted: the</text>
+  <text x="472" y="918" class="t">sources already link suw</text>
+  <text x="472" y="946" class="t">example: Tatar дәрья</text>
   <text x="472" y="966" class="t">‘river’, reached through 8</text>
   <text x="472" y="986" class="t">pivots (суу, суг, шыв …)</text>
   <text x="472" y="1006" class="t">with no shared concept and</text>
-  <text x="472" y="1026" class="t">cognate score 0.04</text>
+  <text x="472" y="1026" class="t">letter score 0.05</text>
 
   <!-- ================= right: Turkic translations ================= -->
   <text x="858" y="100" class="colh">language</text>
@@ -225,7 +226,7 @@
   <text x="1140" y="394" class="cts">hıu</text>
   <circle cx="1228" cy="389" r="6" fill="#2e8b57"/>
   <path d="M1285,382 L1292,389 L1285,396 L1278,389 z" fill="#b5651d"/>
-  <text x="1356" y="394" class="n" text-anchor="end">7</text>
+  <text x="1356" y="394" class="n" text-anchor="end">8</text>
   <rect x="848" y="405" width="522" height="28" rx="5" class="row"/>
   <text x="858" y="424" class="ln">Karakalpak <tspan class="code">kaa</tspan></text>
   <text x="1040" y="425" class="w">suw</text>

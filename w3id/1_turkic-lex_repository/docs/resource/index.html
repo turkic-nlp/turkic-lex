@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TurkicLex identifier</title><link rel="stylesheet" href="../style.css"></head><body><main>
+<p><a href="../">TurkicLex</a></p>
+<h1 id="title">TurkicLex identifier</h1>
+<dl id="facts"></dl>
+<p>This page describes the identifier. The full record is in the <a href="https://doi.org/10.5281/zenodo.25563645">data on Zenodo</a>. The <a href="https://github.com/turkic-nlp/turkic-lex#readme">README</a> shows how to load it and start a local SPARQL server. This query then shows everything about the identifier:</p>
+<pre id="query"></pre>
+<noscript><p>The details on this page need JavaScript.</p></noscript>
+<script>
+(function () {
+  var id = new URLSearchParams(location.search).get("id") || "";
+  var BASE = "https://w3id.org/turkiclex/";
+  // the form in the data: only the characters that are not allowed in an IRI are escaped
+  var iri = BASE + id.split("/").slice(0, 2).join("/") + (id.split("/").length > 2 ? "/" + id.split("/").slice(2).join("/").replace(/[ "#%\/<>?\\^`{|}]/g, encodeURIComponent) : "");
+  var facts = document.getElementById("facts"), title = document.getElementById("title"), m;
+  function row(k, v, href) {
+    var dt = document.createElement("dt"), dd = document.createElement("dd"), e = document.createElement(href ? "a" : "span");
+    dt.textContent = k; e.textContent = v; if (href) e.href = href; dd.appendChild(e); facts.appendChild(dt); facts.appendChild(dd);
+  }
+  var NAMES = {alt: "Southern Altai", atv: "Northern Altai", aze: "Azerbaijani", azb: "South Azerbaijani", bak: "Bashkir", chg: "Chagatai", chv: "Chuvash",
+    cjs: "Shor", crh: "Crimean Tatar", dlg: "Dolgan", gag: "Gagauz", kaa: "Karakalpak", kaz: "Kazakh", kdr: "Karaim", kim: "Tofa", kir: "Kyrgyz",
+    kjh: "Khakas", klj: "Khalaj", krc: "Karachay-Balkar", kum: "Kumyk", nog: "Nogai", ota: "Ottoman Turkish", otk: "Old Turkic", sah: "Sakha",
+    slr: "Salar", tat: "Tatar", tuk: "Turkmen", tur: "Turkish", tyv: "Tuvan", uig: "Uyghur", uzb: "Uzbek", ybe: "Western Yugur", "trk-pro": "Proto-Turkic"};
+  function lang(c) {
+    if (NAMES[c]) return NAMES[c] + " (" + c + ")";
+    try { var n = new Intl.DisplayNames(["en"], {type: "language"}).of(c); if (n && n.length > 3) return n + " (" + c + ")"; } catch (x) {}
+    return c;
+  }
+  if ((m = id.match(/^([a-z]+(?:-[a-z]+)?)\/entry\/(.+)_([A-Z]+)$/))) {
+    title.textContent = m[2].replace(/^(cts|norm):/, "");
+    row("Kind", "lexical entry"); row("Language", lang(m[1])); row("Part of speech", m[3] === "X" ? "not known (X)" : m[3]);
+    if (/^(cts|norm):/.test(m[2])) row("Note", "known only in another script; the key is a transliterated or normalised spelling");
+  } else if ((m = id.match(/^([a-z]+(?:-[a-z]+)?)\/lexicon$/))) {
+    title.textContent = lang(m[1]); row("Kind", "lexicon of one language");
+  } else if ((m = id.match(/^([a-z]+(?:-[a-z]+)?)\/sense\/(.+)$/))) {
+    title.textContent = "Sense " + m[2]; row("Kind", m[2][0] === "i" ? "inferred sense" : "sense of an entry"); row("Language", lang(m[1]));
+  } else if ((m = id.match(/^concept\/(i\d+)$/))) {
+    title.textContent = "Concept " + m[1]; row("Kind", "concept"); row("Same concept", "Interlingual Index " + m[1], "http://ili.globalwordnet.org/ili/" + m[1]);
+  } else if ((m = id.match(/^concept\/(.+)$/))) {
+    title.textContent = "Concept " + m[1]; row("Kind", "concept without an Interlingual Index number");
+  } else if ((m = id.match(/^entity\/(Q\d+)$/))) {
+    title.textContent = "Named entity " + m[1]; row("Kind", "named entity"); row("Same item", "Wikidata " + m[1], "https://www.wikidata.org/wiki/" + m[1]);
+  } else if ((m = id.match(/^entity\/(.+)$/))) {
+    title.textContent = "Named entity " + m[1]; row("Kind", "name without a Wikidata item");
+  } else if ((m = id.match(/^link\/(.+)$/))) {
+    title.textContent = "Translation link " + m[1]; row("Kind", m[1][0] === "i" ? "inferred translation" : "translation from the sources");
+  } else if ((m = id.match(/^cognate\/(.+)$/))) {
+    title.textContent = "Cognate set " + m[1]; row("Kind", "cognate set");
+  } else { title.textContent = "Not a TurkicLex identifier"; document.getElementById("query").hidden = true; return; }
+  document.title = title.textContent + " – TurkicLex";
+  row("Identifier", iri);
+  document.getElementById("query").textContent = "SELECT ?property ?value WHERE {\n  <" + iri + "> ?property ?value .\n}";
+})();
+</script>
+</main></body></html>
