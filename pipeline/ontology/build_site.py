@@ -1,8 +1,9 @@
 """Build the web pages behind https://w3id.org/turkiclex/ (needs rdflib).
 
-    python3 build_site.py turkiclex.ttl void.ttl docs/
+    python3 build_site.py turkiclex.ttl <release>/metadata/void.ttl <clone of turkic-nlp.github.io>/turkic-lex
 
-Writes ns/ (vocabulary as HTML, Turtle, JSON-LD and RDF/XML) and void.ttl. index.html and resource/index.html are written by hand.
+Writes ns/ (vocabulary as HTML, Turtle, JSON-LD and RDF/XML) and void.ttl. index.html, resource/index.html and style.css are written by hand.
+The pages are in the repository turkic-nlp/turkic-nlp.github.io, folder turkic-lex.
 """
 import html
 import os
@@ -12,7 +13,6 @@ import sys
 from rdflib import DCTERMS, OWL, RDF, RDFS, SKOS, Graph, URIRef
 
 NS = "https://w3id.org/turkiclex/ns#"
-STYLE = "../style.css"
 
 
 def main(ttl, void, out):
@@ -47,12 +47,38 @@ def main(ttl, void, out):
             if g.value(t, RDFS.comment):
                 rows.append(("Definition", esc(g.value(t, RDFS.comment))))
             body.append('<section id="{0}"><h3>tlx:{0}</h3><dl>{1}</dl></section>'.format(name, "".join("<dt>{}</dt><dd>{}</dd>".format(*r) for r in rows)))
-    page = """<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TurkicLex vocabulary</title><link rel="stylesheet" href="{style}">
-<link rel="alternate" type="text/turtle" href="turkiclex.ttl"><link rel="alternate" type="application/ld+json" href="turkiclex.jsonld"><link rel="alternate" type="application/rdf+xml" href="turkiclex.rdf">
-</head><body><main>
-<p><a href="../">TurkicLex</a></p>
+    page = """<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TurkicLex vocabulary</title>
+  <meta name="description" content="The vocabulary (tlx:) of the TurkicLex knowledge graph." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Spectral:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="stylesheet" href="/turkic-lex/style.css" />
+  <link rel="canonical" href="https://turkic-nlp.github.io/turkic-lex/ns/" />
+  <link rel="alternate" type="text/turtle" href="turkiclex.ttl" />
+  <link rel="alternate" type="application/ld+json" href="turkiclex.jsonld" />
+  <link rel="alternate" type="application/rdf+xml" href="turkiclex.rdf" />
+</head>
+<body>
+  <div class="page">
+    <nav class="nav">
+      <a class="brand" href="/">
+        <img src="/images/cover.png" alt="Turkic NLP" />
+        Turkic NLP
+      </a>
+      <div class="nav-links">
+        <a href="/toolkit/">Toolkit</a>
+        <a href="/turkic-lex/">TurkicLex</a>
+        <a href="/textbook/">Book</a>
+        <a href="https://github.com/turkic-nlp/turkic-lex" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </nav>
+    <main class="section lex">
 <h1>TurkicLex vocabulary</h1>
 <p>{desc}</p>
 <dl><dt>Namespace</dt><dd><code>{ns}</code></dd><dt>Prefix</dt><dd><code>tlx:</code></dd><dt>Version</dt><dd>{version}</dd>
@@ -60,8 +86,20 @@ def main(ttl, void, out):
 <dt>Formats</dt><dd><a href="turkiclex.ttl">Turtle</a>, <a href="turkiclex.jsonld">JSON-LD</a>, <a href="turkiclex.rdf">RDF/XML</a></dd></dl>
 <ul>{toc}</ul>
 {body}
-</main></body></html>
-""".format(style=STYLE, desc=esc(g.value(onto, DCTERMS.description)), ns=NS, version=esc(g.value(onto, OWL.versionInfo)), creator=esc(g.value(onto, DCTERMS.creator)),
+    </main>
+    <footer class="footer">
+      <div>© 2026 Sherzod Hakimov · Open part of the data CC BY-SA 4.0</div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/turkic-lex/">TurkicLex</a>
+        <a href="https://github.com/turkic-nlp/turkic-lex" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://doi.org/10.5281/zenodo.25563645" target="_blank" rel="noopener">Zenodo</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
+""".format(desc=esc(g.value(onto, DCTERMS.description)), ns=NS, version=esc(g.value(onto, OWL.versionInfo)), creator=esc(g.value(onto, DCTERMS.creator)),
            lic=esc(g.value(onto, DCTERMS.license)), toc="".join(toc), body="\n".join(body))
     open(os.path.join(out, "ns", "index.html"), "w", encoding="utf-8").write(page)
     # The data files are on Zenodo and not next to this copy, so the relative void:dataDump links are left out.

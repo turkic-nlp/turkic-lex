@@ -1,9 +1,0 @@
-:root{color-scheme:light dark}
-body{font:16px/1.55 system-ui,sans-serif;margin:0}
-main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
-h1{font-size:1.7rem;line-height:1.25}h2{margin-top:2.4rem;font-size:1.25rem}h3{margin:1.6rem 0 .4rem;font-size:1.05rem}
-dl{display:grid;grid-template-columns:8.5rem 1fr;gap:.25rem 1rem;margin:.4rem 0}dt{opacity:.7}dd{margin:0;overflow-wrap:anywhere}
-code,pre{font-family:ui-monospace,Menlo,monospace;font-size:.9em}pre{overflow-x:auto;padding:.8rem 1rem;border:1px solid #8886;border-radius:6px}
-section:target h3{text-decoration:underline}
-a{color:#1d5fa8}@media(prefers-color-scheme:dark){a{color:#8ab8ee}}
-@media(max-width:32rem){dl{grid-template-columns:1fr}dd{margin-bottom:.5rem}}

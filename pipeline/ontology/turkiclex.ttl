@@ -6,6 +6,7 @@
 @prefix skos:     <http://www.w3.org/2004/02/skos/core#> .
 @prefix dct:      <http://purl.org/dc/terms/> .
 @prefix ontolex:  <http://www.w3.org/ns/lemon/ontolex#> .
+@prefix vann:     <http://purl.org/vocab/vann/> .
 @prefix vartrans: <http://www.w3.org/ns/lemon/vartrans#> .
 
 # The TurkicLex vocabulary: only what OntoLex-Lemon, LexInfo, SKOS and the Global WordNet schema do not provide.
@@ -13,7 +14,11 @@
 <https://w3id.org/turkiclex/ns#> a owl:Ontology ;
     rdfs:label "TurkicLex vocabulary"@en ;
     dct:description "Terms used by the TurkicLex knowledge graph of the Turkic languages beside OntoLex-Lemon, LexInfo, SKOS and the Global WordNet schema."@en ;
-    owl:versionInfo "2026-12-21" .
+    dct:creator "Sherzod Hakimov" ;
+    dct:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
+    vann:preferredNamespacePrefix "tlx" ;
+    vann:preferredNamespaceUri "https://w3id.org/turkiclex/ns#" ;
+    owl:versionInfo "2026-12-24" .
 
 # ---------------------------------------------------------------- classes
 tlx:NamedEntity a owl:Class ;
@@ -54,7 +59,7 @@ tlx:linkStatus a owl:DatatypeProperty ; rdfs:range xsd:string ;
     rdfs:comment "attested: given by at least one input resource; inferred: derived by TurkicLex from other links (pivot translations, shared concepts, spelling and learned sound correspondences)."@en .
 tlx:confidence a owl:DatatypeProperty ; rdfs:range xsd:decimal ;
     rdfs:label "confidence"@en ;
-    rdfs:comment "Estimated probability (0-1) that the link is correct: the share of links with the same kind of evidence that BabelNet 5.3 confirms. A lower bound, since BabelNet is incomplete."@en .
+    rdfs:comment "Share (0-1) of the links with the same kind of evidence that BabelNet 5.3 confirms. It measures agreement and is not a probability for a single link."@en .
 tlx:evidence a owl:DatatypeProperty ; rdfs:range xsd:string ;
     rdfs:label "evidence"@en ; rdfs:comment "Kind of evidence for an attested link: lexicon (dictionaries, Wiktionary, wordnets), corpus (parallel text and word alignment) or cognate."@en .
 tlx:relationType a owl:DatatypeProperty ; rdfs:range xsd:string ;
